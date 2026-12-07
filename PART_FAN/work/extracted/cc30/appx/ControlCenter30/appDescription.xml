@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root Active="0">
+  <Language_0 _CPU="Overclcoking the CPU speed."
+              _GPU="Overclcoking the GPU speed."
+              _FNKEY="Select preferred operation mode."
+              _FA20="Setup the GPU overclocking by cell phone app."
+              _PERKEY="Setup the LED color and lighting effect."
+              _FAN="Select preferred fan table."
+              _FLEXIKEY="Setup the macro keys."
+              _KEYBOARD="Setup the LED color and lighting effect."
+   />
+</root>

@@ -1,0 +1,566 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>LedKeyboardSetting</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net461</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationConfig Remove="LedKeyboardSetting.exe.config" />
+    <ApplicationConfig Include="LedKeyboardSetting.exe.config" />
+    <ApplicationDefinition Remove="CC/App.xaml" />
+    <ApplicationDefinition Include="CC/App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="CC.UControl/UserControl_DialogBox.xaml" />
+    <Page Remove="CC/loading.xaml" />
+    <Page Remove="CC/MainWindow.xaml" />
+    <Page Remove="CC/Page_LED_Device.xaml" />
+    <Page Include="CC.UControl/UserControl_DialogBox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="ucontrol/usercontrol_dialogbox.xaml" />
+    <Page Include="CC/loading.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="loading.xaml" />
+    <Page Include="CC/MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Page Include="CC/Page_LED_Device.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="page_led_device.xaml" />
+    <Resource Remove="ic_led.ico" />
+    <Resource Remove="image/dialog/bg_dialog.png" />
+    <Resource Remove="image/dialog/ic_dialog_restart.png" />
+    <Resource Remove="image/dialog/ic_dialog_warning.png" />
+    <Resource Remove="image/loading/bg_loading.png" />
+    <Resource Remove="image/loading/ic_loading.gif" />
+    <Resource Remove="image/loading/loading-gif.gif" />
+    <Resource Remove="image/main/bg_main_menu_1.png" />
+    <Resource Remove="image/main/bg_title_bar_3.png" />
+    <Resource Remove="image/main/control-center-logo.png" />
+    <Resource Remove="image/main/ic_basic_setting.png" />
+    <Resource Remove="image/main/ic_close.png" />
+    <Resource Remove="image/main/ic_extra_setting.png" />
+    <Resource Remove="image/main/ic_flexikey.png" />
+    <Resource Remove="image/main/ic_fullscreen.png" />
+    <Resource Remove="image/main/ic_led_device.png" />
+    <Resource Remove="image/main/ic_minimize.png" />
+    <Resource Remove="image/main/ic_system_monitor.png" />
+    <Resource Remove="image/main/ic_window.png" />
+    <Resource Remove="image/main/title_layer_3.png" />
+    <Resource Remove="image/main/title_led_keyboard.png" />
+    <Resource Remove="image/page_extrasetting/bg_extra_setting_layer_3.png" />
+    <Resource Remove="image/page_extrasetting/skincolor/color_select_ffea00.png" />
+    <Resource Remove="image/page_flexikey/macro/btn_express_key_restore_hover.png" />
+    <Resource Remove="image/page_flexikey/macro/btn_express_key_restore_normal.png" />
+    <Resource Remove="image/page_leddevice/bg_nb_top.png" />
+    <Resource Remove="image/page_leddevice/color_picker/15color_plate_custom1.png" />
+    <Resource Remove="image/page_leddevice/color_picker/15color_plate_custom5.png" />
+    <Resource Remove="image/page_leddevice/color_picker/15color_plate_layer4.png" />
+    <Resource Remove="image/page_leddevice/color_picker/16color_plate_layer4.png" />
+    <Resource Remove="image/page_leddevice/color_picker/color_plate_layer2-8-.png" />
+    <Resource Remove="image/page_leddevice/color_picker/color_plate_layer2.png" />
+    <Resource Remove="image/page_leddevice/color_picker/color_plate_layer2_9.png" />
+    <Resource Remove="image/page_leddevice/color_picker/color_plate_layer4_normal_1.png" />
+    <Resource Remove="image/page_leddevice/color_picker/ic_color_picker.png" />
+    <Resource Remove="image/page_leddevice/front_light_bar_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/bg_mask_nb_closeup.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/bg_mask_nb_open.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/front_light_bar_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/front_light_bar_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/front_projection_logo_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/front_projection_logo_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/kb_center_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/kb_center_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/kb_left_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/kb_left_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/kb_right_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/kb_right_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/notebook_closed.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/notebook_closed_front.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/notebook_open.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/side_led_closed_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/side_led_closed_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/side_led_open_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/side_led_open_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/top_led_logo_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/top_led_logo_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/tp_frame_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/tp_frame_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/tp_layer1_hover.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/tp_layer1_normal.png" />
+    <Resource Remove="image/page_leddevice/kb-led-image/tp_layer2.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/bg_brightness.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/bg_brightness_0to3.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/bg_brightness_0to3_perkey.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/bg_brightness_3to4.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/bg_brightness_full.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/btn_kb_brightness_empty.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/btn_kb_brightness_full.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/ic_kb_brightness.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/ic_kb_brightness_hover.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/ic_kb_brightness_layer1_selected.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/ic_kb_brightness_layer2_selected.png" />
+    <Resource Remove="image/page_leddevice/kb_brightness/thumb_layer2.png" />
+    <Resource Remove="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer1_selected.png" />
+    <Resource Remove="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer2_disable.png" />
+    <Resource Remove="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer2_enable.png" />
+    <Resource Remove="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer2_selected.png" />
+    <Resource Remove="image/page_leddevice/kb_sleep_timer/ic_kb_sleep_timer.png" />
+    <Resource Remove="image/page_leddevice/key/key_20.png" />
+    <Resource Remove="image/page_leddevice/key/key_20_br.png" />
+    <Resource Remove="image/page_leddevice/key/key_20_jp.png" />
+    <Resource Remove="image/page_leddevice/key/key_20_uk.png" />
+    <Resource Remove="image/page_leddevice/key/key_2b.png" />
+    <Resource Remove="image/page_leddevice/key/key_2b_jp.png" />
+    <Resource Remove="image/page_leddevice/key/key_2c_jp.png" />
+    <Resource Remove="image/page_leddevice/key/key_2d.png" />
+    <Resource Remove="image/page_leddevice/key/key_2d_jp.png" />
+    <Resource Remove="image/page_leddevice/key/key_2e2f.png" />
+    <Resource Remove="image/page_leddevice/key/key_4041.png" />
+    <Resource Remove="image/page_leddevice/key/key_4c.png" />
+    <Resource Remove="image/page_leddevice/key/key_4c_br.png" />
+    <Resource Remove="image/page_leddevice/key/key_4c_jp.png" />
+    <Resource Remove="image/page_leddevice/key/key_4d.png" />
+    <Resource Remove="image/page_leddevice/key/key_4d_br.png" />
+    <Resource Remove="image/page_leddevice/key/key_4e4f.png" />
+    <Resource Remove="image/page_leddevice/key/key_6b.png" />
+    <Resource Remove="image/page_leddevice/key/key_6b_br.png" />
+    <Resource Remove="image/page_leddevice/key/key_6b_jp.png" />
+    <Resource Remove="image/page_leddevice/key/key_6c.png" />
+    <Resource Remove="image/page_leddevice/key/key_6c_br.png" />
+    <Resource Remove="image/page_leddevice/key/key_6c_jp.png" />
+    <Resource Remove="image/page_leddevice/key/key_6c_uk.png" />
+    <Resource Remove="image/page_leddevice/key/key_6d.png" />
+    <Resource Remove="image/page_leddevice/key/key_6d_br.png" />
+    <Resource Remove="image/page_leddevice/key/key_6e6f.png" />
+    <Resource Remove="image/page_leddevice/key/key_80.png" />
+    <Resource Remove="image/page_leddevice/key/key_8082.png" />
+    <Resource Remove="image/page_leddevice/key/key_8082_jp.png" />
+    <Resource Remove="image/page_leddevice/key/key_82.png" />
+    <Resource Remove="image/page_leddevice/key/key_8a.png" />
+    <Resource Remove="image/page_leddevice/key/key_8b.png" />
+    <Resource Remove="image/page_leddevice/key/key_8c.png" />
+    <Resource Remove="image/page_leddevice/key/key_8d_jp.png" />
+    <Resource Remove="image/page_leddevice/key/key_a3.png" />
+    <Resource Remove="image/page_leddevice/key/key_ab.png" />
+    <Resource Remove="image/page_leddevice/key/key_af.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/bar_led_effect.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/bar_led_effect_6th.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/bar_led_effect_8.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/bar_led_effect_selected_layer1.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/bar_led_effect_selected_layer2.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_breath_layer1_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_breath_layer2_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_breath_normal.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_breath_selected.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_cycle_layer2_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_cycle_normal.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_cycle_selected.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_cycle__layer1_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_dance_layer1_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_dance_layer2_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_dance_normal.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_dance_selected.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_flash_layer1_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_flash_layer2_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_flash_normal.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_flash_selected.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_fn_layer1.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_fn_selected.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_random_layer1_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_random_layer2_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_random_normal.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_random_selected.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_layer1_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_layer2_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_normal.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_selected.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_wave_layer1_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_wave_layer2_hover.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_wave_normal.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_effect_wave_selected.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/btn_led_mode_selected.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/effectarrow_0.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/effectarrow_135.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/effectarrow_180.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/effectarrow_225.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/effectarrow_270.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/effectarrow_315.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/effectarrow_45.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/effectarrow_90.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_effect_kb_breath_layer2.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_effect_kb_cycle_layer2.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_effect_kb_dancing_layer2.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_effect_kb_flash_layer2.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_effect_kb_layer1_double.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_effect_kb_layer1_single.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_effect_kb_random_layer2.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_effect_kb_tampo_layer2.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_effect_kb_wave_layer2.png" />
+    <Resource Remove="image/page_leddevice/led_mode_effect/ic_led_mode.png" />
+    <Resource Remove="image/page_leddevice/led_speed/bg_led_speed.png" />
+    <Resource Remove="image/page_leddevice/led_speed/bg_led_speed_full.png" />
+    <Resource Remove="image/page_leddevice/led_speed/btn_led_speed_empty.png" />
+    <Resource Remove="image/page_leddevice/led_speed/ic_led_speed.png" />
+    <Resource Remove="image/page_leddevice/led_speed/ic_led_speed_hover.png" />
+    <Resource Remove="image/page_leddevice/led_speed/ic_led_speed_layer1_selected.png" />
+    <Resource Remove="image/page_leddevice/led_speed/ic_led_speed_layer2_selected.png" />
+    <Resource Remove="image/page_leddevice/notebook_closed_front.png" />
+    <Resource Remove="image/page_leddevice/p870_cover.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/bar_per_key_effect.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/bg_per_key_effect_line.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/box_per_key_effect_led_rgb_layer_1.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/box_per_key_effect_led_rgb_layer_2.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_layer2_disable.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_layer2_enable.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_random_blink_hover.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_random_blink_normal.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_random_blink_selected.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_ripple_hover.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_ripple_normal.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_ripple_selected.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_scan_hover.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_scan_normal.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_scan_selected.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_snake_hover.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_snake_normal.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_snake_selected.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_static_hover.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_static_normal.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_static_selected.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_wave_hover.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_wave_normal.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/btn_per_key_effect_wave_selected.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/ic_per_key_layer_1.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/ic_per_key_layer_2.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/slider_led_mode_layer2-_hover.png" />
+    <Resource Remove="image/page_leddevice/per_key_effect/slider_led_mode_layer3_selected.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_blue_mouseover.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_blue_normal.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_blue_pressed.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_blue_selected.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_green_mouseover.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_green_normal.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_green_pressed.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_green_selected.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_pink_mouseover.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_pink_normal.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_pink_pressed.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_pink_selected.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_red_mouseover.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_red_normal.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_red_pressed.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_red_selected.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_mouseover.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_normal.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_pressed.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_selected.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_white_mouseover.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_white_normal.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_white_pressed.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_white_selected.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_mouseover.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_normal.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_pressed.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_selected.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/color_plate_layer1.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/color_plate_layer2.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/color_plate_layer4_disable.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/color_plate_layer4_normal.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/color_plate_normal_layer3_1.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/color_plate_normal_layer3_2.png" />
+    <Resource Remove="image/page_leddevice/wave_color_picker/ic_color_picker.png" />
+    <Resource Remove="image/page_leddevice/x170/btn_led_effect_meteor_layer1_hover.png" />
+    <Resource Remove="image/page_leddevice/x170/btn_led_effect_meteor_layer2_hover.png" />
+    <Resource Remove="image/page_leddevice/x170/btn_led_effect_meteor_normal.png" />
+    <Resource Remove="image/page_leddevice/x170/btn_led_effect_meteor_selected.png" />
+    <Resource Remove="image/page_leddevice/x170/x170smg_back.png" />
+    <Resource Remove="image/page_leddevice/x170/x170smg_back_led_hover.png" />
+    <Resource Remove="image/page_leddevice/x170/x170smg_back_led_normal.png" />
+    <Resource Remove="image/page_systemmonitor/bg_system_border.png" />
+    <Resource Remove="image/page_systemmonitor/bg_system_layer3_3.png" />
+    <Resource Remove="image/page_systemmonitor/btn_default_hover.png" />
+    <Resource Remove="image/page_systemmonitor/btn_default_normal.png" />
+    <Resource Remove="image/page_systemmonitor/btn_default_pressed.png" />
+    <Resource Remove="image/page_systemmonitor/btn_save_hover.png" />
+    <Resource Remove="image/page_systemmonitor/btn_save_normal.png" />
+    <Resource Remove="image/page_systemmonitor/btn_save_pressed.png" />
+    <Resource Remove="image/page_systemmonitor/fan/btn_disable.png" />
+    <Resource Remove="image/page_systemmonitor/fan/btn_enable.png" />
+    <Resource Remove="image/page_systemmonitor/memsetting/btn_mem_setting_dropdown_off.png" />
+    <Resource Remove="image/page_systemmonitor/memsetting/btn_mem_setting_dropdown_on.png" />
+    <Resource Remove="logo.ico" />
+    <Resource Include="ic_led.ico" LogicalName="ic_led.ico" />
+    <Resource Include="image/dialog/bg_dialog.png" LogicalName="image/dialog/bg_dialog.png" />
+    <Resource Include="image/dialog/ic_dialog_restart.png" LogicalName="image/dialog/ic_dialog_restart.png" />
+    <Resource Include="image/dialog/ic_dialog_warning.png" LogicalName="image/dialog/ic_dialog_warning.png" />
+    <Resource Include="image/loading/bg_loading.png" LogicalName="image/loading/bg_loading.png" />
+    <Resource Include="image/loading/ic_loading.gif" LogicalName="image/loading/ic_loading.gif" />
+    <Resource Include="image/loading/loading-gif.gif" LogicalName="image/loading/loading-gif.gif" />
+    <Resource Include="image/main/bg_main_menu_1.png" LogicalName="image/main/bg_main_menu_1.png" />
+    <Resource Include="image/main/bg_title_bar_3.png" LogicalName="image/main/bg_title_bar_3.png" />
+    <Resource Include="image/main/control-center-logo.png" LogicalName="image/main/control center logo.png" />
+    <Resource Include="image/main/ic_basic_setting.png" LogicalName="image/main/ic_basic_setting.png" />
+    <Resource Include="image/main/ic_close.png" LogicalName="image/main/ic_close.png" />
+    <Resource Include="image/main/ic_extra_setting.png" LogicalName="image/main/ic_extra_setting.png" />
+    <Resource Include="image/main/ic_flexikey.png" LogicalName="image/main/ic_flexikey.png" />
+    <Resource Include="image/main/ic_fullscreen.png" LogicalName="image/main/ic_fullscreen.png" />
+    <Resource Include="image/main/ic_led_device.png" LogicalName="image/main/ic_led_device.png" />
+    <Resource Include="image/main/ic_minimize.png" LogicalName="image/main/ic_minimize.png" />
+    <Resource Include="image/main/ic_system_monitor.png" LogicalName="image/main/ic_system_monitor.png" />
+    <Resource Include="image/main/ic_window.png" LogicalName="image/main/ic_window.png" />
+    <Resource Include="image/main/title_layer_3.png" LogicalName="image/main/title_layer_3.png" />
+    <Resource Include="image/main/title_led_keyboard.png" LogicalName="image/main/title_led_keyboard.png" />
+    <Resource Include="image/page_extrasetting/bg_extra_setting_layer_3.png" LogicalName="image/page_extrasetting/bg_extra_setting_layer_3.png" />
+    <Resource Include="image/page_extrasetting/skincolor/color_select_ffea00.png" LogicalName="image/page_extrasetting/skincolor/color_select_ffea00.png" />
+    <Resource Include="image/page_flexikey/macro/btn_express_key_restore_hover.png" LogicalName="image/page_flexikey/macro/btn_express_key_restore_hover.png" />
+    <Resource Include="image/page_flexikey/macro/btn_express_key_restore_normal.png" LogicalName="image/page_flexikey/macro/btn_express_key_restore_normal.png" />
+    <Resource Include="image/page_leddevice/bg_nb_top.png" LogicalName="image/page_leddevice/bg_nb_top.png" />
+    <Resource Include="image/page_leddevice/color_picker/15color_plate_custom1.png" LogicalName="image/page_leddevice/color_picker/15color_plate_custom1.png" />
+    <Resource Include="image/page_leddevice/color_picker/15color_plate_custom5.png" LogicalName="image/page_leddevice/color_picker/15color_plate_custom5.png" />
+    <Resource Include="image/page_leddevice/color_picker/15color_plate_layer4.png" LogicalName="image/page_leddevice/color_picker/15color_plate_layer4.png" />
+    <Resource Include="image/page_leddevice/color_picker/16color_plate_layer4.png" LogicalName="image/page_leddevice/color_picker/16color_plate_layer4.png" />
+    <Resource Include="image/page_leddevice/color_picker/color_plate_layer2-8-.png" LogicalName="image/page_leddevice/color_picker/color_plate_layer2(8).png" />
+    <Resource Include="image/page_leddevice/color_picker/color_plate_layer2.png" LogicalName="image/page_leddevice/color_picker/color_plate_layer2.png" />
+    <Resource Include="image/page_leddevice/color_picker/color_plate_layer2_9.png" LogicalName="image/page_leddevice/color_picker/color_plate_layer2_9.png" />
+    <Resource Include="image/page_leddevice/color_picker/color_plate_layer4_normal_1.png" LogicalName="image/page_leddevice/color_picker/color_plate_layer4_normal_1.png" />
+    <Resource Include="image/page_leddevice/color_picker/ic_color_picker.png" LogicalName="image/page_leddevice/color_picker/ic_color_picker.png" />
+    <Resource Include="image/page_leddevice/front_light_bar_hover.png" LogicalName="image/page_leddevice/front_light_bar_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/bg_mask_nb_closeup.png" LogicalName="image/page_leddevice/kb led image/bg_mask_nb_closeup.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/bg_mask_nb_open.png" LogicalName="image/page_leddevice/kb led image/bg_mask_nb_open.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/front_light_bar_hover.png" LogicalName="image/page_leddevice/kb led image/front_light_bar_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/front_light_bar_normal.png" LogicalName="image/page_leddevice/kb led image/front_light_bar_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/front_projection_logo_hover.png" LogicalName="image/page_leddevice/kb led image/front_projection_logo_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/front_projection_logo_normal.png" LogicalName="image/page_leddevice/kb led image/front_projection_logo_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/kb_center_hover.png" LogicalName="image/page_leddevice/kb led image/kb_center_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/kb_center_normal.png" LogicalName="image/page_leddevice/kb led image/kb_center_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/kb_left_hover.png" LogicalName="image/page_leddevice/kb led image/kb_left_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/kb_left_normal.png" LogicalName="image/page_leddevice/kb led image/kb_left_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/kb_right_hover.png" LogicalName="image/page_leddevice/kb led image/kb_right_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/kb_right_normal.png" LogicalName="image/page_leddevice/kb led image/kb_right_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/notebook_closed.png" LogicalName="image/page_leddevice/kb led image/notebook_closed.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/notebook_closed_front.png" LogicalName="image/page_leddevice/kb led image/notebook_closed_front.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/notebook_open.png" LogicalName="image/page_leddevice/kb led image/notebook_open.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/side_led_closed_hover.png" LogicalName="image/page_leddevice/kb led image/side_led_closed_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/side_led_closed_normal.png" LogicalName="image/page_leddevice/kb led image/side_led_closed_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/side_led_open_hover.png" LogicalName="image/page_leddevice/kb led image/side_led_open_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/side_led_open_normal.png" LogicalName="image/page_leddevice/kb led image/side_led_open_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/top_led_logo_hover.png" LogicalName="image/page_leddevice/kb led image/top_led_logo_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/top_led_logo_normal.png" LogicalName="image/page_leddevice/kb led image/top_led_logo_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/tp_frame_hover.png" LogicalName="image/page_leddevice/kb led image/tp_frame_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/tp_frame_normal.png" LogicalName="image/page_leddevice/kb led image/tp_frame_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/tp_layer1_hover.png" LogicalName="image/page_leddevice/kb led image/tp_layer1_hover.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/tp_layer1_normal.png" LogicalName="image/page_leddevice/kb led image/tp_layer1_normal.png" />
+    <Resource Include="image/page_leddevice/kb-led-image/tp_layer2.png" LogicalName="image/page_leddevice/kb led image/tp_layer2.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/bg_brightness.png" LogicalName="image/page_leddevice/kb_brightness/bg_brightness.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/bg_brightness_0to3.png" LogicalName="image/page_leddevice/kb_brightness/bg_brightness_0to3.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/bg_brightness_0to3_perkey.png" LogicalName="image/page_leddevice/kb_brightness/bg_brightness_0to3_perkey.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/bg_brightness_3to4.png" LogicalName="image/page_leddevice/kb_brightness/bg_brightness_3to4.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/bg_brightness_full.png" LogicalName="image/page_leddevice/kb_brightness/bg_brightness_full.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/btn_kb_brightness_empty.png" LogicalName="image/page_leddevice/kb_brightness/btn_kb_brightness_empty.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/btn_kb_brightness_full.png" LogicalName="image/page_leddevice/kb_brightness/btn_kb_brightness_full.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/ic_kb_brightness.png" LogicalName="image/page_leddevice/kb_brightness/ic_kb_brightness.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/ic_kb_brightness_hover.png" LogicalName="image/page_leddevice/kb_brightness/ic_kb_brightness_hover.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/ic_kb_brightness_layer1_selected.png" LogicalName="image/page_leddevice/kb_brightness/ic_kb_brightness_layer1_selected.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/ic_kb_brightness_layer2_selected.png" LogicalName="image/page_leddevice/kb_brightness/ic_kb_brightness_layer2_selected.png" />
+    <Resource Include="image/page_leddevice/kb_brightness/thumb_layer2.png" LogicalName="image/page_leddevice/kb_brightness/thumb_layer2.png" />
+    <Resource Include="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer1_selected.png" LogicalName="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer1_selected.png" />
+    <Resource Include="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer2_disable.png" LogicalName="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer2_disable.png" />
+    <Resource Include="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer2_enable.png" LogicalName="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer2_enable.png" />
+    <Resource Include="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer2_selected.png" LogicalName="image/page_leddevice/kb_sleep_timer/btn_sleep_timer_layer2_selected.png" />
+    <Resource Include="image/page_leddevice/kb_sleep_timer/ic_kb_sleep_timer.png" LogicalName="image/page_leddevice/kb_sleep_timer/ic_kb_sleep_timer.png" />
+    <Resource Include="image/page_leddevice/key/key_20.png" LogicalName="image/page_leddevice/key/key_20.png" />
+    <Resource Include="image/page_leddevice/key/key_20_br.png" LogicalName="image/page_leddevice/key/key_20_br.png" />
+    <Resource Include="image/page_leddevice/key/key_20_jp.png" LogicalName="image/page_leddevice/key/key_20_jp.png" />
+    <Resource Include="image/page_leddevice/key/key_20_uk.png" LogicalName="image/page_leddevice/key/key_20_uk.png" />
+    <Resource Include="image/page_leddevice/key/key_2b.png" LogicalName="image/page_leddevice/key/key_2b.png" />
+    <Resource Include="image/page_leddevice/key/key_2b_jp.png" LogicalName="image/page_leddevice/key/key_2b_jp.png" />
+    <Resource Include="image/page_leddevice/key/key_2c_jp.png" LogicalName="image/page_leddevice/key/key_2c_jp.png" />
+    <Resource Include="image/page_leddevice/key/key_2d.png" LogicalName="image/page_leddevice/key/key_2d.png" />
+    <Resource Include="image/page_leddevice/key/key_2d_jp.png" LogicalName="image/page_leddevice/key/key_2d_jp.png" />
+    <Resource Include="image/page_leddevice/key/key_2e2f.png" LogicalName="image/page_leddevice/key/key_2e2f.png" />
+    <Resource Include="image/page_leddevice/key/key_4041.png" LogicalName="image/page_leddevice/key/key_4041.png" />
+    <Resource Include="image/page_leddevice/key/key_4c.png" LogicalName="image/page_leddevice/key/key_4c.png" />
+    <Resource Include="image/page_leddevice/key/key_4c_br.png" LogicalName="image/page_leddevice/key/key_4c_br.png" />
+    <Resource Include="image/page_leddevice/key/key_4c_jp.png" LogicalName="image/page_leddevice/key/key_4c_jp.png" />
+    <Resource Include="image/page_leddevice/key/key_4d.png" LogicalName="image/page_leddevice/key/key_4d.png" />
+    <Resource Include="image/page_leddevice/key/key_4d_br.png" LogicalName="image/page_leddevice/key/key_4d_br.png" />
+    <Resource Include="image/page_leddevice/key/key_4e4f.png" LogicalName="image/page_leddevice/key/key_4e4f.png" />
+    <Resource Include="image/page_leddevice/key/key_6b.png" LogicalName="image/page_leddevice/key/key_6b.png" />
+    <Resource Include="image/page_leddevice/key/key_6b_br.png" LogicalName="image/page_leddevice/key/key_6b_br.png" />
+    <Resource Include="image/page_leddevice/key/key_6b_jp.png" LogicalName="image/page_leddevice/key/key_6b_jp.png" />
+    <Resource Include="image/page_leddevice/key/key_6c.png" LogicalName="image/page_leddevice/key/key_6c.png" />
+    <Resource Include="image/page_leddevice/key/key_6c_br.png" LogicalName="image/page_leddevice/key/key_6c_br.png" />
+    <Resource Include="image/page_leddevice/key/key_6c_jp.png" LogicalName="image/page_leddevice/key/key_6c_jp.png" />
+    <Resource Include="image/page_leddevice/key/key_6c_uk.png" LogicalName="image/page_leddevice/key/key_6c_uk.png" />
+    <Resource Include="image/page_leddevice/key/key_6d.png" LogicalName="image/page_leddevice/key/key_6d.png" />
+    <Resource Include="image/page_leddevice/key/key_6d_br.png" LogicalName="image/page_leddevice/key/key_6d_br.png" />
+    <Resource Include="image/page_leddevice/key/key_6e6f.png" LogicalName="image/page_leddevice/key/key_6e6f.png" />
+    <Resource Include="image/page_leddevice/key/key_80.png" LogicalName="image/page_leddevice/key/key_80.png" />
+    <Resource Include="image/page_leddevice/key/key_8082.png" LogicalName="image/page_leddevice/key/key_8082.png" />
+    <Resource Include="image/page_leddevice/key/key_8082_jp.png" LogicalName="image/page_leddevice/key/key_8082_jp.png" />
+    <Resource Include="image/page_leddevice/key/key_82.png" LogicalName="image/page_leddevice/key/key_82.png" />
+    <Resource Include="image/page_leddevice/key/key_8a.png" LogicalName="image/page_leddevice/key/key_8a.png" />
+    <Resource Include="image/page_leddevice/key/key_8b.png" LogicalName="image/page_leddevice/key/key_8b.png" />
+    <Resource Include="image/page_leddevice/key/key_8c.png" LogicalName="image/page_leddevice/key/key_8c.png" />
+    <Resource Include="image/page_leddevice/key/key_8d_jp.png" LogicalName="image/page_leddevice/key/key_8d_jp.png" />
+    <Resource Include="image/page_leddevice/key/key_a3.png" LogicalName="image/page_leddevice/key/key_a3.png" />
+    <Resource Include="image/page_leddevice/key/key_ab.png" LogicalName="image/page_leddevice/key/key_ab.png" />
+    <Resource Include="image/page_leddevice/key/key_af.png" LogicalName="image/page_leddevice/key/key_af.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/bar_led_effect.png" LogicalName="image/page_leddevice/led_mode_effect/bar_led_effect.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/bar_led_effect_6th.png" LogicalName="image/page_leddevice/led_mode_effect/bar_led_effect_6th.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/bar_led_effect_8.png" LogicalName="image/page_leddevice/led_mode_effect/bar_led_effect_8.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/bar_led_effect_selected_layer1.png" LogicalName="image/page_leddevice/led_mode_effect/bar_led_effect_selected_layer1.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/bar_led_effect_selected_layer2.png" LogicalName="image/page_leddevice/led_mode_effect/bar_led_effect_selected_layer2.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_breath_layer1_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_breath_layer1_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_breath_layer2_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_breath_layer2_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_breath_normal.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_breath_normal.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_breath_selected.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_breath_selected.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_cycle_layer2_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_cycle_layer2_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_cycle_normal.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_cycle_normal.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_cycle_selected.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_cycle_selected.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_cycle__layer1_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_cycle__layer1_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_dance_layer1_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_dance_layer1_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_dance_layer2_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_dance_layer2_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_dance_normal.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_dance_normal.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_dance_selected.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_dance_selected.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_flash_layer1_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_flash_layer1_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_flash_layer2_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_flash_layer2_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_flash_normal.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_flash_normal.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_flash_selected.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_flash_selected.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_fn_layer1.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_fn_layer1.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_fn_selected.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_fn_selected.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_random_layer1_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_random_layer1_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_random_layer2_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_random_layer2_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_random_normal.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_random_normal.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_random_selected.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_random_selected.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_layer1_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_layer1_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_layer2_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_layer2_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_normal.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_normal.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_selected.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_tempo_selected.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_wave_layer1_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_wave_layer1_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_wave_layer2_hover.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_wave_layer2_hover.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_wave_normal.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_wave_normal.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_effect_wave_selected.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_effect_wave_selected.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/btn_led_mode_selected.png" LogicalName="image/page_leddevice/led_mode_effect/btn_led_mode_selected.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/effectarrow_0.png" LogicalName="image/page_leddevice/led_mode_effect/effectarrow_0.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/effectarrow_135.png" LogicalName="image/page_leddevice/led_mode_effect/effectarrow_135.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/effectarrow_180.png" LogicalName="image/page_leddevice/led_mode_effect/effectarrow_180.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/effectarrow_225.png" LogicalName="image/page_leddevice/led_mode_effect/effectarrow_225.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/effectarrow_270.png" LogicalName="image/page_leddevice/led_mode_effect/effectarrow_270.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/effectarrow_315.png" LogicalName="image/page_leddevice/led_mode_effect/effectarrow_315.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/effectarrow_45.png" LogicalName="image/page_leddevice/led_mode_effect/effectarrow_45.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/effectarrow_90.png" LogicalName="image/page_leddevice/led_mode_effect/effectarrow_90.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_effect_kb_breath_layer2.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_effect_kb_breath_layer2.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_effect_kb_cycle_layer2.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_effect_kb_cycle_layer2.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_effect_kb_dancing_layer2.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_effect_kb_dancing_layer2.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_effect_kb_flash_layer2.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_effect_kb_flash_layer2.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_effect_kb_layer1_double.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_effect_kb_layer1_double.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_effect_kb_layer1_single.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_effect_kb_layer1_single.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_effect_kb_random_layer2.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_effect_kb_random_layer2.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_effect_kb_tampo_layer2.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_effect_kb_tampo_layer2.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_effect_kb_wave_layer2.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_effect_kb_wave_layer2.png" />
+    <Resource Include="image/page_leddevice/led_mode_effect/ic_led_mode.png" LogicalName="image/page_leddevice/led_mode_effect/ic_led_mode.png" />
+    <Resource Include="image/page_leddevice/led_speed/bg_led_speed.png" LogicalName="image/page_leddevice/led_speed/bg_led_speed.png" />
+    <Resource Include="image/page_leddevice/led_speed/bg_led_speed_full.png" LogicalName="image/page_leddevice/led_speed/bg_led_speed_full.png" />
+    <Resource Include="image/page_leddevice/led_speed/btn_led_speed_empty.png" LogicalName="image/page_leddevice/led_speed/btn_led_speed_empty.png" />
+    <Resource Include="image/page_leddevice/led_speed/ic_led_speed.png" LogicalName="image/page_leddevice/led_speed/ic_led_speed.png" />
+    <Resource Include="image/page_leddevice/led_speed/ic_led_speed_hover.png" LogicalName="image/page_leddevice/led_speed/ic_led_speed_hover.png" />
+    <Resource Include="image/page_leddevice/led_speed/ic_led_speed_layer1_selected.png" LogicalName="image/page_leddevice/led_speed/ic_led_speed_layer1_selected.png" />
+    <Resource Include="image/page_leddevice/led_speed/ic_led_speed_layer2_selected.png" LogicalName="image/page_leddevice/led_speed/ic_led_speed_layer2_selected.png" />
+    <Resource Include="image/page_leddevice/notebook_closed_front.png" LogicalName="image/page_leddevice/notebook_closed_front.png" />
+    <Resource Include="image/page_leddevice/p870_cover.png" LogicalName="image/page_leddevice/p870_cover.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/bar_per_key_effect.png" LogicalName="image/page_leddevice/per_key_effect/bar_per_key_effect.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/bg_per_key_effect_line.png" LogicalName="image/page_leddevice/per_key_effect/bg_per_key_effect_line.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/box_per_key_effect_led_rgb_layer_1.png" LogicalName="image/page_leddevice/per_key_effect/box_per_key_effect_led_rgb_layer_1.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/box_per_key_effect_led_rgb_layer_2.png" LogicalName="image/page_leddevice/per_key_effect/box_per_key_effect_led_rgb_layer_2.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_layer2_disable.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_layer2_disable.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_layer2_enable.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_layer2_enable.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_random_blink_hover.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_random_blink_hover.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_random_blink_normal.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_random_blink_normal.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_random_blink_selected.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_random_blink_selected.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_ripple_hover.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_ripple_hover.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_ripple_normal.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_ripple_normal.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_ripple_selected.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_ripple_selected.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_scan_hover.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_scan_hover.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_scan_normal.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_scan_normal.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_scan_selected.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_scan_selected.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_snake_hover.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_snake_hover.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_snake_normal.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_snake_normal.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_snake_selected.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_snake_selected.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_static_hover.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_static_hover.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_static_normal.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_static_normal.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_static_selected.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_static_selected.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_wave_hover.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_wave_hover.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_wave_normal.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_wave_normal.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/btn_per_key_effect_wave_selected.png" LogicalName="image/page_leddevice/per_key_effect/btn_per_key_effect_wave_selected.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/ic_per_key_layer_1.png" LogicalName="image/page_leddevice/per_key_effect/ic_per_key_layer_1.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/ic_per_key_layer_2.png" LogicalName="image/page_leddevice/per_key_effect/ic_per_key_layer_2.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/slider_led_mode_layer2-_hover.png" LogicalName="image/page_leddevice/per_key_effect/slider_led_mode_layer2-_hover.png" />
+    <Resource Include="image/page_leddevice/per_key_effect/slider_led_mode_layer3_selected.png" LogicalName="image/page_leddevice/per_key_effect/slider_led_mode_layer3_selected.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_blue_mouseover.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_blue_mouseover.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_blue_normal.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_blue_normal.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_blue_pressed.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_blue_pressed.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_blue_selected.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_blue_selected.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_green_mouseover.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_green_mouseover.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_green_normal.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_green_normal.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_green_pressed.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_green_pressed.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_green_selected.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_green_selected.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_pink_mouseover.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_pink_mouseover.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_pink_normal.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_pink_normal.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_pink_pressed.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_pink_pressed.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_pink_selected.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_pink_selected.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_red_mouseover.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_red_mouseover.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_red_normal.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_red_normal.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_red_pressed.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_red_pressed.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_red_selected.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_red_selected.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_mouseover.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_mouseover.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_normal.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_normal.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_pressed.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_pressed.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_selected.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_sky_blue_selected.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_white_mouseover.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_white_mouseover.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_white_normal.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_white_normal.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_white_pressed.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_white_pressed.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_white_selected.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_white_selected.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_mouseover.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_mouseover.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_normal.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_normal.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_pressed.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_pressed.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_selected.png" LogicalName="image/page_leddevice/wave_color_picker/btn_color_plate_yellow_selected.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/color_plate_layer1.png" LogicalName="image/page_leddevice/wave_color_picker/color_plate_layer1.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/color_plate_layer2.png" LogicalName="image/page_leddevice/wave_color_picker/color_plate_layer2.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/color_plate_layer4_disable.png" LogicalName="image/page_leddevice/wave_color_picker/color_plate_layer4_disable.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/color_plate_layer4_normal.png" LogicalName="image/page_leddevice/wave_color_picker/color_plate_layer4_normal.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/color_plate_normal_layer3_1.png" LogicalName="image/page_leddevice/wave_color_picker/color_plate_normal_layer3_1.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/color_plate_normal_layer3_2.png" LogicalName="image/page_leddevice/wave_color_picker/color_plate_normal_layer3_2.png" />
+    <Resource Include="image/page_leddevice/wave_color_picker/ic_color_picker.png" LogicalName="image/page_leddevice/wave_color_picker/ic_color_picker.png" />
+    <Resource Include="image/page_leddevice/x170/btn_led_effect_meteor_layer1_hover.png" LogicalName="image/page_leddevice/x170/btn_led_effect_meteor_layer1_hover.png" />
+    <Resource Include="image/page_leddevice/x170/btn_led_effect_meteor_layer2_hover.png" LogicalName="image/page_leddevice/x170/btn_led_effect_meteor_layer2_hover.png" />
+    <Resource Include="image/page_leddevice/x170/btn_led_effect_meteor_normal.png" LogicalName="image/page_leddevice/x170/btn_led_effect_meteor_normal.png" />
+    <Resource Include="image/page_leddevice/x170/btn_led_effect_meteor_selected.png" LogicalName="image/page_leddevice/x170/btn_led_effect_meteor_selected.png" />
+    <Resource Include="image/page_leddevice/x170/x170smg_back.png" LogicalName="image/page_leddevice/x170/x170smg_back.png" />
+    <Resource Include="image/page_leddevice/x170/x170smg_back_led_hover.png" LogicalName="image/page_leddevice/x170/x170smg_back_led_hover.png" />
+    <Resource Include="image/page_leddevice/x170/x170smg_back_led_normal.png" LogicalName="image/page_leddevice/x170/x170smg_back_led_normal.png" />
+    <Resource Include="image/page_systemmonitor/bg_system_border.png" LogicalName="image/page_systemmonitor/bg_system_border.png" />
+    <Resource Include="image/page_systemmonitor/bg_system_layer3_3.png" LogicalName="image/page_systemmonitor/bg_system_layer3_3.png" />
+    <Resource Include="image/page_systemmonitor/btn_default_hover.png" LogicalName="image/page_systemmonitor/btn_default_hover.png" />
+    <Resource Include="image/page_systemmonitor/btn_default_normal.png" LogicalName="image/page_systemmonitor/btn_default_normal.png" />
+    <Resource Include="image/page_systemmonitor/btn_default_pressed.png" LogicalName="image/page_systemmonitor/btn_default_pressed.png" />
+    <Resource Include="image/page_systemmonitor/btn_save_hover.png" LogicalName="image/page_systemmonitor/btn_save_hover.png" />
+    <Resource Include="image/page_systemmonitor/btn_save_normal.png" LogicalName="image/page_systemmonitor/btn_save_normal.png" />
+    <Resource Include="image/page_systemmonitor/btn_save_pressed.png" LogicalName="image/page_systemmonitor/btn_save_pressed.png" />
+    <Resource Include="image/page_systemmonitor/fan/btn_disable.png" LogicalName="image/page_systemmonitor/fan/btn_disable.png" />
+    <Resource Include="image/page_systemmonitor/fan/btn_enable.png" LogicalName="image/page_systemmonitor/fan/btn_enable.png" />
+    <Resource Include="image/page_systemmonitor/memsetting/btn_mem_setting_dropdown_off.png" LogicalName="image/page_systemmonitor/memsetting/btn_mem_setting_dropdown_off.png" />
+    <Resource Include="image/page_systemmonitor/memsetting/btn_mem_setting_dropdown_on.png" LogicalName="image/page_systemmonitor/memsetting/btn_mem_setting_dropdown_on.png" />
+    <Resource Include="logo.ico" LogicalName="logo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Core">
+      <HintPath>../../../../../usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.14/System.Core.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

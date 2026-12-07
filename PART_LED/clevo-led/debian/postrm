@@ -1,0 +1,16 @@
+#!/bin/sh
+# postrm for clevo-kbd
+set -e
+
+DEPMOD=/sbin/depmod
+[ -x "$DEPMOD" ] || DEPMOD=/usr/sbin/depmod
+
+case "$1" in
+purge|remove|upgrade|disappear)
+	if [ -x "$DEPMOD" ]; then
+		"$DEPMOD" -a >/dev/null 2>&1 || true
+	fi
+	;;
+esac
+
+exit 0

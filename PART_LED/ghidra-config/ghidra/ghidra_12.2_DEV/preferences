@@ -1,0 +1,16 @@
+#User Preferences
+#Tue Dec 01 18:49:54 CST 2026
+G_FILE_CHOOSER.HEIGHT.Select\ Extension=600
+G_FILE_CHOOSER.VIEW_STYLE.Select\ Extension=SimpleView
+G_FILE_CHOOSER.WIDTH.Select\ Extension=800
+GhidraShowWhatsNew=false
+LastExtensionImportDirectory=/storage/\u9879\u76EE/Rea-Hasee/app
+LastOpenedProject=PROJECT_CLOSED;NO_PROJECT_OPEN
+RECENT_0=/storage/\u9879\u76EE/Rea-Hasee/app
+RecentProjects=
+SHOW.HELP.NAVIGATION.AID=true
+SHOW_TIPS=true
+TIP_INDEX=14
+Theme=File\:/home/xian/.config/ghidra/ghidra_12.1.2_DEV/themes/GTK+_Theme_Qiushuo.theme
+USER_AGREEMENT=ACCEPT
+ViewedProjects=

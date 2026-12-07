@@ -1,0 +1,64 @@
+== dmesg led/ec ==
+[    0.000000] Command line: BOOT_IMAGE=/antiX/vmlinuz quiet splash toram nouveau.modeset=0 nvidia-drm.modeset=0 lang=zh_CN kbd=cn,us tz=Asia/Shanghai init=/lib/sysvinit/init
+[    0.000000] secureboot: Secure boot disabled
+[    0.012929] ACPI: Early table checksum verification disabled
+[    0.024629] Kernel command line: BOOT_IMAGE=/antiX/vmlinuz quiet splash toram nouveau.modeset=0 nvidia-drm.modeset=0 lang=zh_CN kbd=cn,us tz=Asia/Shanghai init=/lib/sysvinit/init
+[    0.024750] Unknown kernel command line parameters "lang=zh_CN kbd=cn,us tz=Asia/Shanghai", will be passed to user space.
+[    0.057222] 	Trampoline variant of Tasks RCU enabled.
+[    0.057222] 	Rude variant of Tasks RCU enabled.
+[    0.057223] 	Tracing variant of Tasks RCU enabled.
+[    0.062929] printk: legacy console [tty0] enabled
+[    0.063298] hpet: HPET dysfunctional in PC10. Force disabled.
+[    0.063414] DMAR-IR: Queued invalidation will be enabled to support x2apic and Intr-remapping.
+[    0.065404] DMAR-IR: Enabled IRQ remapping in x2apic mode
+[    0.065407] x2apic enabled
+[    0.070454] CPU0: Thermal monitoring enabled (TM1)
+[    0.070591] CET detected: Indirect Branch Tracking enabled
+[    0.070611] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.070642] x86/fpu: Enabled xstate features 0xae7, context size is 2456 bytes, using 'compacted' format.
+[    0.074416] Yama: disabled by default; enable with sysctl kernel.yama.*
+[    0.074416] NMI watchdog: Enabled. Permanently consumes one hw-PMU counter.
+[    0.098636] audit: initializing netlink subsys (disabled)
+[    0.098646] audit: type=2000 audit(1794920015.028:1): state=initialized audit_enabled=0 res=1
+[    0.100173] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.189048] ACPI: Interpreter enabled
+[    0.189761] ACPI: Enabled 7 GPEs in block 00 to 7F
+[    0.223981] pci 0000:00:01.0: PTM enabled (root), 4ns granularity
+[    0.227467] pci 0000:00:1c.0: PTM enabled (root), 4ns granularity
+[    0.228115] pci 0000:00:1c.6: PTM enabled (root), 4ns granularity
+[    0.228736] pci 0000:00:1c.7: PTM enabled (root), 4ns granularity
+[    0.230687] pci 0000:01:00.0: 126.024 Gb/s available PCIe bandwidth, limited by 16.0 GT/s PCIe x8 link at 0000:00:01.0 (capable of 252.048 Gb/s with 16.0 GT/s PCIe x16 link)
+[    0.254752] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.254752] NetLabel:  unlabeled traffic allowed by default
+[    0.274750] AppArmor: AppArmor Filesystem Enabled
+[    0.295418] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.435491] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.436095] pcieport 0000:00:1c.0: AER: enabled with IRQ 123
+[    0.436141] pcieport 0000:00:1c.0: DPC: enabled with IRQ 123
+[    0.436490] pcieport 0000:00:1c.6: AER: enabled with IRQ 124
+[    0.436531] pcieport 0000:00:1c.6: DPC: enabled with IRQ 124
+[    0.436868] pcieport 0000:00:1c.7: AER: enabled with IRQ 125
+[    0.436924] pcieport 0000:00:1c.7: DPC: enabled with IRQ 125
+== build headers ==
+/lib/modules/6.12.107+deb13-amd64/build
+== CLV0001 files ==
+hid
+modalias
+path
+physical_node
+power
+status
+subsystem
+uevent
+uid
+== CLV0002 files ==
+hid
+modalias
+path
+physical_node
+power
+status
+subsystem
+uevent
+uid
+== ec_sys/acpi_call modules ==

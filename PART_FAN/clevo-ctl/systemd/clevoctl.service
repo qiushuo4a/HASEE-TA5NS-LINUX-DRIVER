@@ -1,0 +1,16 @@
+[Unit]
+Description=Restore Clevo fan curve and performance mode
+Documentation=file:/usr/share/doc/clevo-ctl/README.md
+After=multi-user.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Applied once per boot: EC state does not survive a power cycle, so the
+# vendor mode has to be re-applied. `clevoctl apply` replays
+# /etc/clevoctl/{perf,curve,fanmode} and is idempotent.
+ExecStartPre=/sbin/modprobe clevo_kbd
+ExecStart=/usr/bin/clevoctl apply
+
+[Install]
+WantedBy=multi-user.target

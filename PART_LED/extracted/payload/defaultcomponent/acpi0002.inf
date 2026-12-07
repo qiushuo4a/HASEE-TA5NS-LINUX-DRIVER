@@ -1,0 +1,65 @@
+;Copyright (c) Microsoft Corporation.  All rights reserved.
+
+[Version]
+Signature = "$WINDOWS NT$"
+Class = System
+ClassGuid = {4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider = CLV
+DriverVer = 08/05/2021, 1.0.0.39
+CatalogFile = AcpiBridge1.cat
+
+[Manufacturer]
+CLV = CLV, NTamd64
+
+[CLV.NTamd64]
+"Acpi Bridge1" = Toaster_Device, ACPI\CLV0002
+
+[Toaster_Device.NT]
+CopyFiles = Toaster_Device.NT.Copy
+
+[Toaster_Device.NT.Copy]
+DCHUService.exe
+WakePanelUp_Hook.exe
+LaunchFnKey.exe
+;---------For DCHU
+InsydeDCHU.dll
+;--------For AMD
+AMDRyzenMasterDriver.inf
+AMDRyzenMasterDriver.sys
+Device.dll
+Platform.dll
+DriverUtility.bat
+GetProductdll.dll
+InstallRyzenMasterSDK.exe
+
+[SourceDisksNames]
+1 = "Toaster Device Installation Disk #1",,,""
+
+[SourceDisksFiles]
+DCHUService.exe = 1
+WakePanelUp_Hook.exe = 1
+LaunchFnKey.exe = 1
+;---------For DCHU
+InsydeDCHU.dll = 1
+;--------For AMD
+AMDRyzenMasterDriver.inf = 1
+AMDRyzenMasterDriver.sys = 1
+Device.dll = 1
+Platform.dll = 1
+DriverUtility.bat = 1
+GetProductdll.dll = 1
+InstallRyzenMasterSDK.exe = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[Toaster_Device.NT.Services]
+AddService = , 0x00000002,
+AddService = CCDCHUService, 0x00000800, Clevo_Usersrv3_ServiceInstall
+
+[Clevo_Usersrv3_ServiceInstall]
+DisplayName    = "Control Center Hotkey Service"
+ServiceType    = 0x00000010      ; SERVICE_WIN32_OWN_PROCESS
+StartType      = 2               ; SERVICE_AUTO_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\DCHUService.exe

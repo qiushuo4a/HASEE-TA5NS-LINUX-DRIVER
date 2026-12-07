@@ -1,0 +1,36 @@
+#!/bin/sh
+# postinst for clevo-kbd: register the module with DKMS and try to load it.
+set -e
+
+VERSION="1.0.0"
+NAME="clevo-kbd"
+
+DKMS=/usr/sbin/dkms
+MODPROBE=/sbin/modprobe
+[ -x "$MODPROBE" ] || MODPROBE=/usr/sbin/modprobe
+
+case "$1" in
+configure)
+	if [ -x "$DKMS" ]; then
+		# add is idempotent enough; ignore an already-registered source tree
+		"$DKMS" add -m "$NAME" -v "$VERSION" >/dev/null 2>&1 || true
+
+		if ! "$DKMS" build -m "$NAME" -v "$VERSION" >/dev/null 2>&1; then
+			echo "clevo-kbd: DKMS build failed for kernel $(uname -r)." >&2
+			echo "clevo-kbd: install the matching headers, e.g." >&2
+			echo "clevo-kbd:   apt install linux-headers-$(uname -r)" >&2
+			echo "clevo-kbd: then run: dkms autoinstall" >&2
+		else
+			"$DKMS" install -m "$NAME" -v "$VERSION" --force >/dev/null 2>&1 || true
+		fi
+	fi
+
+	if [ -x "$MODPROBE" ] && [ -d "/lib/modules/$(uname -r)/updates" ]; then
+		"$MODPROBE" clevo_kbd >/dev/null 2>&1 || true
+	fi
+	;;
+abort-upgrade|abort-remove|abort-deconfigure)
+	;;
+esac
+
+exit 0

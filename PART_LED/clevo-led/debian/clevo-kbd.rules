@@ -1,0 +1,3 @@
+# Allow the locally logged-in user to drive the keyboard backlight without sudo.
+# The node is root:root 0600 by default; uaccess is resolved by systemd-logind.
+KERNEL=="clevo_kbd", TAG+="uaccess"

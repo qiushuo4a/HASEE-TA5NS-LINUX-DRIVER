@@ -1,0 +1,18 @@
+# Hasee / Clevo per-key RGB keyboard (ITE Tech. 048D:8910) and the
+# light bar controller (048D:8297).
+#
+# hidraw access is normally root-only.  Rather than running the tool as root,
+# hand the two nodes to the active local session:
+#
+#   sudo cp udev/99-hasee-ledkbd.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+#
+# Adjust the "uaccess" tag group if your distribution needs something else
+# (e.g. TAG+="uaccess" is systemd-logind based and works on stock Fedora,
+# Arch, Ubuntu, openSUSE).
+
+# Per-key RGB keyboard MCU
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="8910", TAG+="uaccess", MODE="0660"
+
+# Light bar / edge LED controller
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="8297", TAG+="uaccess", MODE="0660"

@@ -1,0 +1,1069 @@
+2026-12-01 20:56:18 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 20:56:18 INFO  (LoggingInitialization) Using log file: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 20:56:18 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 20:56:18 INFO  (Preferences) Loading user preferences: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 20:56:18 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 20:56:19 INFO  (ClassSearcher) Class search complete (760 ms)  
+2026-12-01 20:56:19 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 20:56:19 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 20:56:19 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 20:56:19 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-01 20:56:19 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-01 20:56:19 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the Java default trust store.  
+2026-12-01 20:56:19 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/xian-ghidra/fscache2  
+2026-12-01 20:56:19 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-01 20:56:19 ERROR (FileCacheMaintenanceDaemon) Unable to write file cache maintenance file: /var/tmp/xian-ghidra/fscache2/.lastmaint java.io.FileNotFoundException: /var/tmp/xian-ghidra/fscache2/.lastmaint (只读文件系统)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:255)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:210)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:171)
+	at java.base/java.io.FileWriter.<init>(FileWriter.java:98)
+	at utilities.util.FileUtilities.writeStringToFile(FileUtilities.java:857)
+	at ghidra.formats.gfilesystem.FileCache$FileCacheMaintenanceDaemon.run(FileCache.java:328)
+ 
+2026-12-01 20:56:19 INFO  (AnalyzeHeadless) Headless startup complete (1468 ms)  
+2026-12-01 20:56:19 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-01 20:56:20 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-12-01 20:56:20 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-01 20:56:20 INFO  (HeadlessAnalyzer) Creating project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 20:56:20 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-12-01 20:56:20 DEBUG (DefaultProjectManager) 	no recent project directories found  
+2026-12-01 20:56:20 INFO  (DefaultProject) Creating project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 20:56:20 INFO  (HeadlessAnalyzer) REPORT: Processing input files:   
+2026-12-01 20:56:20 INFO  (HeadlessAnalyzer)      project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 20:56:20 INFO  (HeadlessAnalyzer) IMPORTING: file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/payload/defaultcomponent/acpibridge.sys  
+2026-12-01 20:56:20 DEBUG (SleighLanguage) Took 176ms (0ms inside lock) to initialize language /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-12-01 20:56:20 INFO  (ProgramLoader) Using Loader: Portable Executable (PE)  
+2026-12-01 20:56:20 INFO  (ProgramLoader) Using Language/Compiler: x86:LE:64:default:windows  
+2026-12-01 20:56:20 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-12-01 20:56:21 INFO  (ProgramLoader) Additional info:
+Loading file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/payload/defaultcomponent/acpibridge.sys?MD5=c27d1e0639c9b811684243a867d2133c...
+------------------------------------------------
+
+Searching 7 paths for library NTOSKRNL.EXE...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library WDFLDR.SYS...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library WPPRECORDER.SYS...
+Library not found.
+------------------------------------------------
+
+Linking the External Programs of 'acpibridge.sys' to imported libraries...
+  [NTOSKRNL.EXE] -> not found in project
+  [WPPRECORDER.SYS] -> not found in project
+  [WDFLDR.SYS] -> not found in project
+------------------------------------------------
+
+  
+2026-12-01 20:56:21 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-01 20:56:21 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/payload/defaultcomponent/acpibridge.sys  
+2026-12-01 20:56:21 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___raise_securityfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-12-01 20:56:21 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___report_rangecheckfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-12-01 20:56:21 INFO  (DWARFAnalyzer) Unable to find DWARF information, skipping DWARF analysis  
+2026-12-01 20:56:21 DEBUG (SymbolServerService) SymbolServerService: querying Program's Import Location - /storage/项目/Rea-Hasee/extracted/payload/defaultcomponent for AcpiBridge.pdb, 3a04dc22-8512-42e7-96aa-8840cad72988, 1, 0, ???  
+2026-12-01 20:56:21 DEBUG (SymbolServerService) SymbolServerService: got 0 results from Program's Import Location - /storage/项目/Rea-Hasee/extracted/payload/defaultcomponent  
+2026-12-01 20:56:21 DEBUG (SymbolServerService) SymbolServerService: found 0 matches  
+2026-12-01 20:56:21 INFO  (PdbUniversalAnalyzer) Skipping PDB processing: failed to locate PDB file in configured locations  
+2026-12-01 20:56:21 INFO  (PdbUniversalAnalyzer) Use a script to set the PDB file location. I.e.,
+    PdbAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb")); or
+    PdbUniversalAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb"));
+Or set the symbol server search configuration using:    PdbPlugin.saveSymbolServerServiceConfig(...);
+ This must be done using a pre-script (prior to analysis).  
+2026-12-01 20:56:22 WARN  (PackedDatabase) PackedDatabase cache failure for: /opt/ghidra/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt, permission denied: /var/tmp/xian-ghidra/packed-db-cache  
+2026-12-01 20:56:22 DEBUG (PackedDatabase) Unpacking database /opt/ghidra/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt -> /tmp/xian-ghidra/~tmpE3B8CCE1.pdb.db/db.1.gbf  
+2026-12-01 20:56:22 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-12-01 20:56:27 INFO  (FormatStringAnalyzer) No functions detected that make variadic function calls with format strings containing format specifiers  
+2026-12-01 20:56:27 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.193 secs
+    Apply Data Archives                        0.416 secs
+    Call Convention ID                         0.001 secs
+    Call-Fixup Installer                       0.002 secs
+    Create Address Tables                      0.010 secs
+    Create Function                            0.006 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.006 secs
+    Decompiler Parameter ID                    2.360 secs
+    Decompiler Switch Analysis                 0.319 secs
+    Demangler Microsoft                        0.007 secs
+    Disassemble Entry Points                   0.187 secs
+    Embedded Media                             0.004 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.284 secs
+    Function Start Search                      0.003 secs
+    Non-Returning Functions - Discovered       0.007 secs
+    Non-Returning Functions - Known            0.002 secs
+    PDB Universal                              0.010 secs
+    Reference                                  0.013 secs
+    Scalar Operand References                  0.038 secs
+    Shared Return Calls                        0.009 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.099 secs
+    Subroutine References                      0.005 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       0.011 secs
+    Windows x86 PE Exception Handling          0.004 secs
+    Windows x86 PE RTTI Analyzer               0.006 secs
+    Windows x86 Thread Environment Block (TEB) Analyzer     0.016 secs
+    WindowsResourceReference                   1.979 secs
+    x86 Constant Reference Analyzer            0.113 secs
+-----------------------------------------------------
+     Total Time   6 secs
+-----------------------------------------------------
+  
+2026-12-01 20:56:27 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/payload/defaultcomponent/acpibridge.sys  
+2026-12-01 20:56:27 INFO  (LocalFileSystem) /acpibridge.sys: file created (xian)  
+2026-12-01 20:56:27 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /acpibridge.sys (ReaHasee:/acpibridge.sys)  
+2026-12-01 20:56:27 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
+2026-12-01 20:56:27 INFO  (HeadlessAnalyzer) IMPORTING: file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/appx/kb_x64/CC/perkey_api.dll  
+2026-12-01 20:56:27 INFO  (ProgramLoader) Using Loader: Portable Executable (PE)  
+2026-12-01 20:56:27 INFO  (ProgramLoader) Using Language/Compiler: x86:LE:64:default:windows  
+2026-12-01 20:56:27 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-12-01 20:56:27 INFO  (TLSDirectory) TLS callbacks at 180011368  
+2026-12-01 20:56:27 INFO  (ProgramLoader) Additional info:
+Loading file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/appx/kb_x64/CC/perkey_api.dll?MD5=d35581bf6af7cb2ec3909dcc4120fbe8...
+------------------------------------------------
+
+Searching 7 paths for library HID.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library KERNEL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library SETUPAPI.DLL...
+Library not found.
+------------------------------------------------
+
+Linking the External Programs of 'perkey_api.dll' to imported libraries...
+  [SETUPAPI.DLL] -> not found in project
+  [HID.DLL] -> not found in project
+  [KERNEL32.DLL] -> not found in project
+------------------------------------------------
+
+  
+2026-12-01 20:56:27 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-01 20:56:27 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/appx/kb_x64/CC/perkey_api.dll  
+2026-12-01 20:56:27 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___raise_securityfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-12-01 20:56:27 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___report_rangecheckfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-12-01 20:56:27 INFO  (DWARFAnalyzer) Unable to find DWARF information, skipping DWARF analysis  
+2026-12-01 20:56:27 DEBUG (SymbolServerService) SymbolServerService: querying Program's Import Location - /storage/项目/Rea-Hasee/extracted/appx/kb_x64/CC for perkey_api.pdb, 2bf59e43-7677-4240-80ac-f4291c806c99, 1, 0, ???  
+2026-12-01 20:56:27 DEBUG (SymbolServerService) SymbolServerService: got 0 results from Program's Import Location - /storage/项目/Rea-Hasee/extracted/appx/kb_x64/CC  
+2026-12-01 20:56:27 DEBUG (SymbolServerService) SymbolServerService: found 0 matches  
+2026-12-01 20:56:27 INFO  (PdbUniversalAnalyzer) Skipping PDB processing: failed to locate PDB file in configured locations  
+2026-12-01 20:56:27 INFO  (PdbUniversalAnalyzer) Use a script to set the PDB file location. I.e.,
+    PdbAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb")); or
+    PdbUniversalAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb"));
+Or set the symbol server search configuration using:    PdbPlugin.saveSymbolServerServiceConfig(...);
+ This must be done using a pre-script (prior to analysis).  
+2026-12-01 20:56:27 WARN  (PackedDatabase) PackedDatabase cache failure for: /opt/ghidra/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt, permission denied: /var/tmp/xian-ghidra/packed-db-cache  
+2026-12-01 20:56:27 DEBUG (PackedDatabase) Unpacking database /opt/ghidra/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt -> /tmp/xian-ghidra/~tmp22290B62.pdb.db/db.1.gbf  
+2026-12-01 20:56:33 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-12-01 20:56:33 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-12-01 20:56:36 INFO  (FormatStringAnalyzer) No functions detected that make variadic function calls with format strings containing format specifiers  
+2026-12-01 20:56:36 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.017 secs
+    Apply Data Archives                        0.063 secs
+    Call Convention ID                         0.232 secs
+    Call-Fixup Installer                       0.004 secs
+    Create Address Tables                      0.015 secs
+    Create Address Tables - One Time           0.016 secs
+    Create Function                            0.014 secs
+    DWARF                                      0.001 secs
+    Data Reference                             0.021 secs
+    Decompiler Parameter ID                    2.462 secs
+    Decompiler Switch Analysis                 3.367 secs
+    Demangler Microsoft                        0.049 secs
+    Disassemble Entry Points                   0.321 secs
+    Embedded Media                             0.004 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.425 secs
+    Function Start Search                      0.004 secs
+    Non-Returning Functions - Discovered       0.064 secs
+    Non-Returning Functions - Known            0.001 secs
+    PDB Universal                              0.000 secs
+    Reference                                  0.025 secs
+    Scalar Operand References                  0.078 secs
+    Shared Return Calls                        0.022 secs
+    Source Language Support                    0.001 secs
+    Stack                                      0.279 secs
+    Subroutine References                      0.013 secs
+    Subroutine References - One Time           0.002 secs
+    Variadic Function Signature Override       0.023 secs
+    Windows x86 PE Exception Handling          0.896 secs
+    Windows x86 PE RTTI Analyzer               0.081 secs
+    Windows x86 Thread Environment Block (TEB) Analyzer     0.010 secs
+    WindowsResourceReference                   0.255 secs
+    x86 Constant Reference Analyzer            0.308 secs
+-----------------------------------------------------
+     Total Time   9 secs
+-----------------------------------------------------
+  
+2026-12-01 20:56:36 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/appx/kb_x64/CC/perkey_api.dll  
+2026-12-01 20:56:36 INFO  (LocalFileSystem) /perkey_api.dll: file created (xian)  
+2026-12-01 20:56:36 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /perkey_api.dll (ReaHasee:/perkey_api.dll)  
+2026-12-01 20:56:36 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
+2026-12-01 20:56:36 INFO  (HeadlessAnalyzer) IMPORTING: file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/appx/kb_x64/CC/LineLEDAPI.dll  
+2026-12-01 20:56:36 INFO  (ProgramLoader) Using Loader: Portable Executable (PE)  
+2026-12-01 20:56:36 INFO  (ProgramLoader) Using Language/Compiler: x86:LE:64:default:windows  
+2026-12-01 20:56:36 INFO  (ProgramLoader) Using Library Search Path: [., /bin, /lib, /lib64, /lib/x86_64-linux-gnu, /lib/aarch64-linux-gnu, /usr/bin, /usr/lib, /usr/X11R6/bin, /usr/X11R6/lib, /usr/java/packages/lib, /usr/lib64]  
+2026-12-01 20:56:36 INFO  (TLSDirectory) TLS callbacks at 180017378  
+2026-12-01 20:56:36 WARN  (ExportDataDirectory) Invalid or missing function at 180021e24  
+2026-12-01 20:56:37 INFO  (ProgramLoader) Additional info:
+Loading file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/appx/kb_x64/CC/LineLEDAPI.dll?MD5=b2c17be9b49459ad54033aa1ab288419...
+------------------------------------------------
+
+Searching 7 paths for library HID.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library KERNEL32.DLL...
+Library not found.
+------------------------------------------------
+
+Searching 7 paths for library SETUPAPI.DLL...
+Library not found.
+------------------------------------------------
+
+Linking the External Programs of 'LineLEDAPI.dll' to imported libraries...
+  [SETUPAPI.DLL] -> not found in project
+  [HID.DLL] -> not found in project
+  [KERNEL32.DLL] -> not found in project
+------------------------------------------------
+
+  
+2026-12-01 20:56:37 INFO  (HeadlessAnalyzer) IMPORTING: Loaded 0 additional files  
+2026-12-01 20:56:37 INFO  (HeadlessAnalyzer) ANALYZING all memory and code: file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/appx/kb_x64/CC/LineLEDAPI.dll  
+2026-12-01 20:56:37 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___raise_securityfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-12-01 20:56:37 WARN  (NoReturnFunctionAnalyzer) Ignoring leading '_' chars on no-return name '___report_rangecheckfailure' specified in file: /opt/ghidra/Ghidra/Features/Base/data/PEFunctionsThatDoNotReturn  
+2026-12-01 20:56:37 INFO  (DWARFAnalyzer) Unable to find DWARF information, skipping DWARF analysis  
+2026-12-01 20:56:37 DEBUG (SymbolServerService) SymbolServerService: querying Program's Import Location - /storage/项目/Rea-Hasee/extracted/appx/kb_x64/CC for LineLEDAPI.pdb, 1275192f-d479-47dd-abf2-7e7604543f36, 1, 0, ???  
+2026-12-01 20:56:37 DEBUG (SymbolServerService) SymbolServerService: got 0 results from Program's Import Location - /storage/项目/Rea-Hasee/extracted/appx/kb_x64/CC  
+2026-12-01 20:56:37 DEBUG (SymbolServerService) SymbolServerService: found 0 matches  
+2026-12-01 20:56:37 INFO  (PdbUniversalAnalyzer) Skipping PDB processing: failed to locate PDB file in configured locations  
+2026-12-01 20:56:37 INFO  (PdbUniversalAnalyzer) Use a script to set the PDB file location. I.e.,
+    PdbAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb")); or
+    PdbUniversalAnalyzer.setPdbFileOption(currentProgram, new File("/path/to/pdb/file.pdb"));
+Or set the symbol server search configuration using:    PdbPlugin.saveSymbolServerServiceConfig(...);
+ This must be done using a pre-script (prior to analysis).  
+2026-12-01 20:56:37 WARN  (PackedDatabase) PackedDatabase cache failure for: /opt/ghidra/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt, permission denied: /var/tmp/xian-ghidra/packed-db-cache  
+2026-12-01 20:56:37 DEBUG (PackedDatabase) Unpacking database /opt/ghidra/Ghidra/Features/Base/data/typeinfo/win32/windows_vs12_64.gdt -> /tmp/xian-ghidra/~tmpADE73BED.pdb.db/db.1.gbf  
+2026-12-01 20:56:42 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-12-01 20:56:42 INFO  (ApplyDataArchiveAnalyzer) Applied data type archive: windows_vs12_64  
+2026-12-01 20:56:46 INFO  (FormatStringAnalyzer) No functions detected that make variadic function calls with format strings containing format specifiers  
+2026-12-01 20:56:46 INFO  (AutoAnalysisManager) -----------------------------------------------------
+    ASCII Strings                              0.013 secs
+    Apply Data Archives                        0.046 secs
+    Call Convention ID                         0.239 secs
+    Call-Fixup Installer                       0.005 secs
+    Create Address Tables                      0.017 secs
+    Create Address Tables - One Time           0.013 secs
+    Create Function                            0.011 secs
+    DWARF                                      0.000 secs
+    Data Reference                             0.021 secs
+    Decompiler Parameter ID                    2.719 secs
+    Decompiler Switch Analysis                 3.594 secs
+    Demangler Microsoft                        0.044 secs
+    Disassemble Entry Points                   0.320 secs
+    Embedded Media                             0.002 secs
+    External Entry References                  0.000 secs
+    Function ID                                0.152 secs
+    Function Start Search                      0.005 secs
+    Non-Returning Functions - Discovered       0.057 secs
+    Non-Returning Functions - Known            0.001 secs
+    PDB Universal                              0.001 secs
+    Reference                                  0.025 secs
+    Scalar Operand References                  0.082 secs
+    Shared Return Calls                        0.022 secs
+    Source Language Support                    0.000 secs
+    Stack                                      0.266 secs
+    Subroutine References                      0.013 secs
+    Subroutine References - One Time           0.000 secs
+    Variadic Function Signature Override       0.022 secs
+    Windows x86 PE Exception Handling          0.737 secs
+    Windows x86 PE RTTI Analyzer               0.041 secs
+    Windows x86 Thread Environment Block (TEB) Analyzer     0.005 secs
+    WindowsResourceReference                   0.249 secs
+    x86 Constant Reference Analyzer            0.261 secs
+-----------------------------------------------------
+     Total Time   8 secs
+-----------------------------------------------------
+  
+2026-12-01 20:56:46 INFO  (HeadlessAnalyzer) REPORT: Analysis succeeded for file: file:///storage/%E9%A1%B9%E7%9B%AE/Rea-Hasee/extracted/appx/kb_x64/CC/LineLEDAPI.dll  
+2026-12-01 20:56:46 INFO  (LocalFileSystem) /LineLEDAPI.dll: file created (xian)  
+2026-12-01 20:56:46 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for: /LineLEDAPI.dll (ReaHasee:/LineLEDAPI.dll)  
+2026-12-01 20:56:46 INFO  (HeadlessAnalyzer) REPORT: Import succeeded  
+2026-12-01 21:00:43 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 21:00:43 INFO  (LoggingInitialization) Using log file: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 21:00:43 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 21:00:43 INFO  (Preferences) Loading user preferences: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 21:00:43 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 21:00:44 INFO  (ClassSearcher) Class search complete (782 ms)  
+2026-12-01 21:00:44 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 21:00:44 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 21:00:44 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 21:00:44 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-01 21:00:44 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-01 21:00:44 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the Java default trust store.  
+2026-12-01 21:00:44 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/xian-ghidra/fscache2  
+2026-12-01 21:00:44 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-01 21:00:44 ERROR (FileCacheMaintenanceDaemon) Unable to write file cache maintenance file: /var/tmp/xian-ghidra/fscache2/.lastmaint java.io.FileNotFoundException: /var/tmp/xian-ghidra/fscache2/.lastmaint (只读文件系统)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:255)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:210)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:171)
+	at java.base/java.io.FileWriter.<init>(FileWriter.java:98)
+	at utilities.util.FileUtilities.writeStringToFile(FileUtilities.java:857)
+	at ghidra.formats.gfilesystem.FileCache$FileCacheMaintenanceDaemon.run(FileCache.java:328)
+ 
+2026-12-01 21:00:44 INFO  (AnalyzeHeadless) Headless startup complete (1455 ms)  
+2026-12-01 21:00:44 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-01 21:00:45 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /storage/项目/Rea-Hasee/ghidra-scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-12-01 21:00:45 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-01 21:00:45 INFO  (HeadlessAnalyzer) Opening existing project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:00:45 INFO  (HeadlessProject) Opening project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:00:45 DEBUG (SleighLanguage) Took 184ms (0ms inside lock) to initialize language /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-12-01 21:00:45 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /acpibridge.sys  
+2026-12-01 21:00:45 INFO  (HeadlessAnalyzer) REPORT: Execute script: DumpFunc.java '--list'   
+2026-12-01 21:00:46 INFO  (HeadlessAnalyzer) SCRIPT: /storage/项目/Rea-Hasee/ghidra-scripts/DumpFunc.java  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001000                            140001000  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001128                            140001128  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_14000128c                            14000128c  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001374                            140001374  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001438                            140001438  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_14000152c                            14000152c  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_14000164c                            14000164c  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001740                            140001740  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001884                            140001884  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_1400019f0                            1400019f0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001b08                            140001b08  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001c50                            140001c50  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001ca0                            140001ca0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001cf0                            140001cf0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> __security_check_cookie                  140001ea0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001ec0                            140001ec0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> _guard_check_icall                       140001ed0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> memcpy_s                                 140001ee0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> __GSHandlerCheck                         140001f6c  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> __GSHandlerCheckCommon                   140001f8c  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140001ff0                            140001ff0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FxStubDriverUnloadCommon                 14000208c  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> entry                                    1400020c0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FxDriverEntryWorker                      1400020ec  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140002240                            140002240  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FxStubDriverUnload                       140002250  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140002280                            140002280  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140002348                            140002348  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_1400024cc                            1400024cc  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> WppAutoLogTrace                          1400025a1  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> WppAutoLogStart                          1400025a7  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> WppAutoLogStop                           1400025ad  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> imp_WppRecorderReplay                    1400025b3  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> WdfVersionBind                           1400025b9  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> WdfVersionUnbind                         1400025bf  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> WdfVersionBindClass                      1400025d0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> WdfVersionUnbindClass                    1400025e0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> _guard_dispatch_icall                    140002600  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> _guard_dispatch_icall                    140002620  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140002640                            140002640  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140002900                            140002900  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140002a40                            140002a40  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140002ac0                            140002ac0  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140006000                            140006000  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140006560                            140006560  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_14000670c                            14000670c  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_14000687c                            14000687c  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140006a4c                            140006a4c  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140006df4                            140006df4  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140006f90                            140006f90  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140007160                            140007160  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140007280                            140007280  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140007320                            140007320  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140007394                            140007394  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140007434                            140007434  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_1400074fc                            1400074fc  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140007600                            140007600  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140007880                            140007880  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140007988                            140007988  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_140008000                            140008000  
+2026-12-01 21:00:46 INFO  (GhidraScript) DumpFunc.java> FUN_1400081cc                            1400081cc  
+2026-12-01 21:00:46 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /acpibridge.sys  
+2026-12-01 21:00:56 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 21:00:56 INFO  (LoggingInitialization) Using log file: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 21:00:56 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 21:00:56 INFO  (Preferences) Loading user preferences: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 21:00:56 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 21:00:57 INFO  (ClassSearcher) Class search complete (734 ms)  
+2026-12-01 21:00:57 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 21:00:57 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 21:00:57 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 21:00:57 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-01 21:00:57 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-01 21:00:57 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the Java default trust store.  
+2026-12-01 21:00:57 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/xian-ghidra/fscache2  
+2026-12-01 21:00:57 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-01 21:00:57 ERROR (FileCacheMaintenanceDaemon) Unable to write file cache maintenance file: /var/tmp/xian-ghidra/fscache2/.lastmaint java.io.FileNotFoundException: /var/tmp/xian-ghidra/fscache2/.lastmaint (只读文件系统)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:255)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:210)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:171)
+	at java.base/java.io.FileWriter.<init>(FileWriter.java:98)
+	at utilities.util.FileUtilities.writeStringToFile(FileUtilities.java:857)
+	at ghidra.formats.gfilesystem.FileCache$FileCacheMaintenanceDaemon.run(FileCache.java:328)
+ 
+2026-12-01 21:00:57 INFO  (AnalyzeHeadless) Headless startup complete (1387 ms)  
+2026-12-01 21:00:57 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-01 21:00:58 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /storage/项目/Rea-Hasee/ghidra-scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-12-01 21:00:58 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-01 21:00:58 INFO  (HeadlessAnalyzer) Opening existing project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:00:58 INFO  (HeadlessProject) Opening project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:00:58 DEBUG (SleighLanguage) Took 176ms (0ms inside lock) to initialize language /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-12-01 21:00:58 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /acpibridge.sys  
+2026-12-01 21:00:59 INFO  (HeadlessAnalyzer) REPORT: Execute script: DumpFunc.java 'list'   
+2026-12-01 21:00:59 INFO  (HeadlessAnalyzer) SCRIPT: /storage/项目/Rea-Hasee/ghidra-scripts/DumpFunc.java  
+2026-12-01 21:00:59 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /acpibridge.sys  
+2026-12-01 21:01:27 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 21:01:27 INFO  (LoggingInitialization) Using log file: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 21:01:27 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 21:01:27 INFO  (Preferences) Loading user preferences: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 21:01:27 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 21:01:28 INFO  (ClassSearcher) Class search complete (740 ms)  
+2026-12-01 21:01:28 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 21:01:28 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 21:01:28 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 21:01:28 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-01 21:01:28 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-01 21:01:28 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the Java default trust store.  
+2026-12-01 21:01:28 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/xian-ghidra/fscache2  
+2026-12-01 21:01:28 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-01 21:01:28 ERROR (FileCacheMaintenanceDaemon) Unable to write file cache maintenance file: /var/tmp/xian-ghidra/fscache2/.lastmaint java.io.FileNotFoundException: /var/tmp/xian-ghidra/fscache2/.lastmaint (只读文件系统)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:255)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:210)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:171)
+	at java.base/java.io.FileWriter.<init>(FileWriter.java:98)
+	at utilities.util.FileUtilities.writeStringToFile(FileUtilities.java:857)
+	at ghidra.formats.gfilesystem.FileCache$FileCacheMaintenanceDaemon.run(FileCache.java:328)
+ 
+2026-12-01 21:01:28 INFO  (AnalyzeHeadless) Headless startup complete (1398 ms)  
+2026-12-01 21:01:28 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-01 21:01:28 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /storage/项目/Rea-Hasee/ghidra-scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-12-01 21:01:28 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-01 21:01:28 INFO  (HeadlessAnalyzer) Opening existing project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:01:28 INFO  (HeadlessProject) Opening project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:01:29 DEBUG (SleighLanguage) Took 180ms (0ms inside lock) to initialize language /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-12-01 21:01:29 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /acpibridge.sys  
+2026-12-01 21:01:29 INFO  (HeadlessAnalyzer) REPORT: Execute script: DumpFunc.java 'list'   
+2026-12-01 21:01:30 INFO  (HeadlessAnalyzer) SCRIPT: /storage/项目/Rea-Hasee/ghidra-scripts/DumpFunc.java  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001000                            140001000  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001128                            140001128  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_14000128c                            14000128c  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001374                            140001374  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001438                            140001438  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_14000152c                            14000152c  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_14000164c                            14000164c  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001740                            140001740  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001884                            140001884  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_1400019f0                            1400019f0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001b08                            140001b08  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001c50                            140001c50  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001ca0                            140001ca0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001cf0                            140001cf0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> __security_check_cookie                  140001ea0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001ec0                            140001ec0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> _guard_check_icall                       140001ed0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> memcpy_s                                 140001ee0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> __GSHandlerCheck                         140001f6c  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> __GSHandlerCheckCommon                   140001f8c  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140001ff0                            140001ff0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FxStubDriverUnloadCommon                 14000208c  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> entry                                    1400020c0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FxDriverEntryWorker                      1400020ec  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140002240                            140002240  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FxStubDriverUnload                       140002250  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140002280                            140002280  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140002348                            140002348  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_1400024cc                            1400024cc  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> WppAutoLogTrace                          1400025a1  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> WppAutoLogStart                          1400025a7  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> WppAutoLogStop                           1400025ad  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> imp_WppRecorderReplay                    1400025b3  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> WdfVersionBind                           1400025b9  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> WdfVersionUnbind                         1400025bf  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> WdfVersionBindClass                      1400025d0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> WdfVersionUnbindClass                    1400025e0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> _guard_dispatch_icall                    140002600  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> _guard_dispatch_icall                    140002620  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140002640                            140002640  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140002900                            140002900  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140002a40                            140002a40  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140002ac0                            140002ac0  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140006000                            140006000  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140006560                            140006560  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_14000670c                            14000670c  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_14000687c                            14000687c  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140006a4c                            140006a4c  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140006df4                            140006df4  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140006f90                            140006f90  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140007160                            140007160  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140007280                            140007280  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140007320                            140007320  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140007394                            140007394  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140007434                            140007434  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_1400074fc                            1400074fc  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140007600                            140007600  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140007880                            140007880  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140007988                            140007988  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_140008000                            140008000  
+2026-12-01 21:01:30 INFO  (GhidraScript) DumpFunc.java> FUN_1400081cc                            1400081cc  
+2026-12-01 21:01:30 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /acpibridge.sys  
+2026-12-01 21:01:51 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 21:01:51 INFO  (LoggingInitialization) Using log file: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 21:01:51 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 21:01:51 INFO  (Preferences) Loading user preferences: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 21:01:51 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 21:01:51 INFO  (ClassSearcher) Class search complete (725 ms)  
+2026-12-01 21:01:52 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 21:01:52 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 21:01:52 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 21:01:52 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-01 21:01:52 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-01 21:01:52 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the Java default trust store.  
+2026-12-01 21:01:52 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/xian-ghidra/fscache2  
+2026-12-01 21:01:52 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-01 21:01:52 ERROR (FileCacheMaintenanceDaemon) Unable to write file cache maintenance file: /var/tmp/xian-ghidra/fscache2/.lastmaint java.io.FileNotFoundException: /var/tmp/xian-ghidra/fscache2/.lastmaint (只读文件系统)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:255)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:210)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:171)
+	at java.base/java.io.FileWriter.<init>(FileWriter.java:98)
+	at utilities.util.FileUtilities.writeStringToFile(FileUtilities.java:857)
+	at ghidra.formats.gfilesystem.FileCache$FileCacheMaintenanceDaemon.run(FileCache.java:328)
+ 
+2026-12-01 21:01:52 INFO  (AnalyzeHeadless) Headless startup complete (1379 ms)  
+2026-12-01 21:01:52 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-01 21:01:52 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /storage/项目/Rea-Hasee/ghidra-scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-12-01 21:01:52 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-01 21:01:52 INFO  (HeadlessAnalyzer) Opening existing project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:01:52 INFO  (HeadlessProject) Opening project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:01:52 DEBUG (SleighLanguage) Took 163ms (0ms inside lock) to initialize language /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-12-01 21:01:53 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /acpibridge.sys  
+2026-12-01 21:01:53 INFO  (HeadlessAnalyzer) REPORT: Execute script: DumpFunc.java 'list'   
+2026-12-01 21:01:53 INFO  (HeadlessAnalyzer) SCRIPT: /storage/项目/Rea-Hasee/ghidra-scripts/DumpFunc.java  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001000                            140001000  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001128                            140001128  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_14000128c                            14000128c  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001374                            140001374  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001438                            140001438  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_14000152c                            14000152c  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_14000164c                            14000164c  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001740                            140001740  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001884                            140001884  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_1400019f0                            1400019f0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001b08                            140001b08  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001c50                            140001c50  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001ca0                            140001ca0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001cf0                            140001cf0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> __security_check_cookie                  140001ea0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001ec0                            140001ec0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> _guard_check_icall                       140001ed0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> memcpy_s                                 140001ee0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> __GSHandlerCheck                         140001f6c  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> __GSHandlerCheckCommon                   140001f8c  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140001ff0                            140001ff0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FxStubDriverUnloadCommon                 14000208c  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> entry                                    1400020c0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FxDriverEntryWorker                      1400020ec  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140002240                            140002240  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FxStubDriverUnload                       140002250  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140002280                            140002280  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140002348                            140002348  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_1400024cc                            1400024cc  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> WppAutoLogTrace                          1400025a1  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> WppAutoLogStart                          1400025a7  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> WppAutoLogStop                           1400025ad  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> imp_WppRecorderReplay                    1400025b3  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> WdfVersionBind                           1400025b9  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> WdfVersionUnbind                         1400025bf  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> WdfVersionBindClass                      1400025d0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> WdfVersionUnbindClass                    1400025e0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> _guard_dispatch_icall                    140002600  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> _guard_dispatch_icall                    140002620  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140002640                            140002640  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140002900                            140002900  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140002a40                            140002a40  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140002ac0                            140002ac0  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140006000                            140006000  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140006560                            140006560  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_14000670c                            14000670c  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_14000687c                            14000687c  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140006a4c                            140006a4c  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140006df4                            140006df4  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140006f90                            140006f90  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140007160                            140007160  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140007280                            140007280  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140007320                            140007320  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140007394                            140007394  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140007434                            140007434  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_1400074fc                            1400074fc  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140007600                            140007600  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140007880                            140007880  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140007988                            140007988  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_140008000                            140008000  
+2026-12-01 21:01:53 INFO  (GhidraScript) DumpFunc.java> FUN_1400081cc                            1400081cc  
+2026-12-01 21:01:53 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /acpibridge.sys  
+2026-12-01 21:02:25 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 21:02:25 INFO  (LoggingInitialization) Using log file: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 21:02:25 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 21:02:25 INFO  (Preferences) Loading user preferences: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 21:02:25 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 21:02:26 INFO  (ClassSearcher) Class search complete (731 ms)  
+2026-12-01 21:02:26 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 21:02:26 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 21:02:26 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 21:02:26 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-01 21:02:26 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-01 21:02:26 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the Java default trust store.  
+2026-12-01 21:02:26 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/xian-ghidra/fscache2  
+2026-12-01 21:02:26 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-01 21:02:26 ERROR (FileCacheMaintenanceDaemon) Unable to write file cache maintenance file: /var/tmp/xian-ghidra/fscache2/.lastmaint java.io.FileNotFoundException: /var/tmp/xian-ghidra/fscache2/.lastmaint (只读文件系统)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:255)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:210)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:171)
+	at java.base/java.io.FileWriter.<init>(FileWriter.java:98)
+	at utilities.util.FileUtilities.writeStringToFile(FileUtilities.java:857)
+	at ghidra.formats.gfilesystem.FileCache$FileCacheMaintenanceDaemon.run(FileCache.java:328)
+ 
+2026-12-01 21:02:26 INFO  (AnalyzeHeadless) Headless startup complete (1389 ms)  
+2026-12-01 21:02:26 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-01 21:02:26 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /storage/项目/Rea-Hasee/ghidra-scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-12-01 21:02:26 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-01 21:02:26 INFO  (HeadlessAnalyzer) Opening existing project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:02:26 INFO  (HeadlessProject) Opening project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:02:27 DEBUG (SleighLanguage) Took 158ms (0ms inside lock) to initialize language /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-12-01 21:02:27 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /acpibridge.sys  
+2026-12-01 21:02:27 INFO  (HeadlessAnalyzer) REPORT: Execute script: DumpFunc.java 'list'   
+2026-12-01 21:02:27 INFO  (HeadlessAnalyzer) SCRIPT: /storage/项目/Rea-Hasee/ghidra-scripts/DumpFunc.java  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001000                            140001000  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001128                            140001128  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_14000128c                            14000128c  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001374                            140001374  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001438                            140001438  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_14000152c                            14000152c  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_14000164c                            14000164c  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001740                            140001740  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001884                            140001884  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_1400019f0                            1400019f0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001b08                            140001b08  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001c50                            140001c50  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001ca0                            140001ca0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001cf0                            140001cf0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> __security_check_cookie                  140001ea0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001ec0                            140001ec0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> _guard_check_icall                       140001ed0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> memcpy_s                                 140001ee0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> __GSHandlerCheck                         140001f6c  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> __GSHandlerCheckCommon                   140001f8c  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140001ff0                            140001ff0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FxStubDriverUnloadCommon                 14000208c  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> entry                                    1400020c0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FxDriverEntryWorker                      1400020ec  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140002240                            140002240  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FxStubDriverUnload                       140002250  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140002280                            140002280  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140002348                            140002348  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_1400024cc                            1400024cc  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> WppAutoLogTrace                          1400025a1  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> WppAutoLogStart                          1400025a7  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> WppAutoLogStop                           1400025ad  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> imp_WppRecorderReplay                    1400025b3  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> WdfVersionBind                           1400025b9  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> WdfVersionUnbind                         1400025bf  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> WdfVersionBindClass                      1400025d0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> WdfVersionUnbindClass                    1400025e0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> _guard_dispatch_icall                    140002600  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> _guard_dispatch_icall                    140002620  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140002640                            140002640  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140002900                            140002900  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140002a40                            140002a40  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140002ac0                            140002ac0  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140006000                            140006000  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140006560                            140006560  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_14000670c                            14000670c  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_14000687c                            14000687c  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140006a4c                            140006a4c  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140006df4                            140006df4  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140006f90                            140006f90  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140007160                            140007160  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140007280                            140007280  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140007320                            140007320  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140007394                            140007394  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140007434                            140007434  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_1400074fc                            1400074fc  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140007600                            140007600  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140007880                            140007880  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140007988                            140007988  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_140008000                            140008000  
+2026-12-01 21:02:28 INFO  (GhidraScript) DumpFunc.java> FUN_1400081cc                            1400081cc  
+2026-12-01 21:02:28 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /acpibridge.sys  
+2026-12-01 21:02:51 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 21:02:51 INFO  (LoggingInitialization) Using log file: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 21:02:51 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 21:02:51 INFO  (Preferences) Loading user preferences: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 21:02:51 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 21:02:52 INFO  (ClassSearcher) Class search complete (778 ms)  
+2026-12-01 21:02:52 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 21:02:52 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 21:02:52 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 21:02:52 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-01 21:02:52 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-01 21:02:52 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the Java default trust store.  
+2026-12-01 21:02:52 INFO  (FileCacheMaintenanceDaemon) Starting cache cleanup: /var/tmp/xian-ghidra/fscache2  
+2026-12-01 21:02:52 INFO  (FileCacheMaintenanceDaemon) Finished cache cleanup, estimated storage used: 0  
+2026-12-01 21:02:52 ERROR (FileCacheMaintenanceDaemon) Unable to write file cache maintenance file: /var/tmp/xian-ghidra/fscache2/.lastmaint java.io.FileNotFoundException: /var/tmp/xian-ghidra/fscache2/.lastmaint (只读文件系统)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:255)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:210)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:171)
+	at java.base/java.io.FileWriter.<init>(FileWriter.java:98)
+	at utilities.util.FileUtilities.writeStringToFile(FileUtilities.java:857)
+	at ghidra.formats.gfilesystem.FileCache$FileCacheMaintenanceDaemon.run(FileCache.java:328)
+ 
+2026-12-01 21:02:52 INFO  (AnalyzeHeadless) Headless startup complete (1444 ms)  
+2026-12-01 21:02:52 INFO  (ClassSearcher) Class searcher loaded 60 extension points (19 false positives)  
+2026-12-01 21:02:52 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    /opt/ghidra/Ghidra/Features/SystemEmulation/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/GnuDemangler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/WildcardAssembler/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/DATA/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/DecompilerDependent/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/JVM/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger-rmi-trace/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/MicrosoftCodeAnalyzer/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Swift/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/VersionTracking/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PyGhidra/ghidra_scripts
+    /storage/项目/Rea-Hasee/ghidra-scripts
+    /opt/ghidra/Ghidra/Features/Base/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/Atmel/ghidra_scripts
+    /opt/ghidra/Ghidra/Debug/Debugger/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/Decompiler/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FunctionID/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/PDB/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/8051/ghidra_scripts
+    /opt/ghidra/Ghidra/Processors/PIC/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/FileFormats/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BSim/ghidra_scripts
+    /opt/ghidra/Ghidra/Features/BytePatterns/ghidra_scripts  
+2026-12-01 21:02:52 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-12-01 21:02:52 INFO  (HeadlessAnalyzer) Opening existing project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:02:52 INFO  (HeadlessProject) Opening project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:02:53 DEBUG (SleighLanguage) Took 172ms (0ms inside lock) to initialize language /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.slaspec -> /opt/ghidra/Ghidra/Processors/x86/data/languages/x86-64.sla  
+2026-12-01 21:02:53 INFO  (HeadlessAnalyzer) REPORT: Processing project file: /acpibridge.sys  
+2026-12-01 21:02:53 INFO  (HeadlessAnalyzer) REPORT: Execute script: DumpFunc.java 'name=FUN_140006000'   
+2026-12-01 21:02:53 INFO  (HeadlessAnalyzer) SCRIPT: /storage/项目/Rea-Hasee/ghidra-scripts/DumpFunc.java  
+2026-12-01 21:02:53 INFO  (GhidraScript) DumpFunc.java> 
+===== FUNC FUN_140006000 @ 140006000  (calls: 13) =====  
+2026-12-01 21:02:53 INFO  (GhidraScript) DumpFunc.java> 
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* WARNING: Removing unreachable block (ram,0x0001400064ca) */
+
+int FUN_140006000(undefined8 param_1,void *param_2,undefined8 *param_3,ulonglong param_4)
+
+{
+  ushort uVar1;
+  int iVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  longlong *plVar5;
+  undefined1 *puVar6;
+  undefined1 auStackY_138 [32];
+  undefined1 uVar7;
+  longlong *local_e8;
+  undefined8 local_a0;
+  undefined8 uStack_98;
+  undefined8 local_90;
+  undefined8 uStack_88;
+  undefined8 local_80;
+  undefined8 uStack_78;
+  undefined8 local_70;
+  undefined4 local_68;
+  undefined4 local_64;
+  undefined8 local_60;
+  ulonglong local_58;
+  
+  local_58 = DAT_140004040 ^ (ulonglong)auStackY_138;
+  if (((undefined **)PTR_LOOP_140004030 != &PTR_LOOP_140004030) &&
+     (*(short *)(PTR_LOOP_140004028 + 0x48) != 0)) {
+    FUN_140001374(*(undefined8 *)(PTR_LOOP_140004028 + 0x40),5,5,0x1e,&DAT_140003160);
+  }
+  uVar3 = (*(code *)PTR__guard_dispatch_icall_1400030b8)(DAT_140004360,param_1);
+  (*(code *)PTR__guard_dispatch_icall_1400030b8)(DAT_140004360,uVar3,PTR_DAT_140004018);
+  uVar4 = (ulonglong)*(ushort *)((longlong)param_2 + 0x1c);
+  plVar5 = (longlong *)0x0;
+  if (*(ushort *)((longlong)param_2 + 0x1c) < 4) {
+    uVar4 = 4;
+  }
+  local_70 = 0;
+  local_90 = 0;
+  uStack_88 = 0x100000001;
+  uStack_98 = 0;
+  local_a0 = 0x38;
+  uStack_78 = 0;
+  local_80 = uVar3;
+  iVar2 = (*(code *)PTR__guard_dispatch_icall_1400030b8)(DAT_140004360,&local_a0,0x200,0);
+  uVar7 = (undefined1)uVar3;
+  if (iVar2 < 0) {
+    if ((undefined **)PTR_LOOP_140004030 != &PTR_LOOP_140004030) {
+      FUN_140001b08(*(undefined8 *)(PTR_LOOP_140004028 + 0x40),2,5,0x1f,&DAT_140003160,uVar7,
+                    (char)(undefined1 *)(uVar4 + 0x38),(char)iVar2);
+    }
+  }
+  else {
+    FUN_140002900(local_e8,0,(undefined1 *)(uVar4 + 0x38));
+    *(undefined4 *)local_e8 = 0x43696541;
+    *(int *)(local_e8 + 1) = (int)uVar4 + 0x28;
+    *(undefined4 *)((longlong)local_e8 + 0xc) = 4;
+    *(undefined4 *)((longlong)local_e8 + 4) = *(undefined4 *)((longlong)param_2 + 0x14);
+    if ((undefined **)PTR_LOOP_140004030 != &PTR_LOOP_140004030) {
+      FUN_140001740(*(undefined8 *)(PTR_LOOP_140004028 + 0x40),4,5,0x20,&DAT_140003160,uVar7,
+                    (char)*(undefined4 *)((longlong)param_2 + 0x10),
+                    (char)*(undefined4 *)((longlong)param_2 + 0x18));
+    }
+    *(undefined4 *)(local_e8 + 2) = 0x100002;
+    memcpy_s((void *)((longlong)local_e8 + 0x14),0x10,param_2,0x10);
+    uVar4 = 4;
+    if (3 < *(ushort *)((longlong)local_e8 + 0x12)) {
+      uVar4 = (ulonglong)*(ushort *)((longlong)local_e8 + 0x12);
+    }
+    *(undefined4 *)((longlong)local_e8 + uVar4 + 0x14) = 0x40000;
+    *(undefined4 *)((longlong)local_e8 + uVar4 + 0x18) = *(undefined4 *)((longlong)param_2 + 0x10);
+    *(undefined4 *)((longlong)local_e8 + uVar4 + 0x1c) = 0x40000;
+    *(undefined4 *)((longlong)local_e8 + uVar4 + 0x20) = *(undefined4 *)((longlong)param_2 + 0x18);
+    *(undefined2 *)((longlong)local_e8 + uVar4 + 0x24) = 4;
+    uVar1 = *(ushort *)((longlong)param_2 + 0x1c);
+    *(ushort *)((longlong)local_e8 + uVar4 + 0x26) = uVar1;
+    if (uVar1 != 0) {
+      memcpy_s((void *)(uVar4 + 0x28 + (longlong)local_e8),(ulonglong)(uint)uVar1,
+               (void *)((longlong)param_2 + 0x1e),(ulonglong)(uint)uVar1);
+    }
+    if (param_4 < 4) {
+      param_4 = 4;
+    }
+    puVar6 = (undefined1 *)(param_4 + 0x10);
+    plVar5 = (longlong *)ExAllocatePoolWithTag(0x600,puVar6,0x636c654f);
+    if (plVar5 == (longlong *)0x0) {
+      iVar2 = -0x3fffff66;
+      if ((undefined **)PTR_LOOP_140004030 != &PTR_LOOP_140004030) {
+        FUN_1400019f0(*(undefined8 *)(PTR_LOOP_140004028 + 0x40),2,5,0x21,&DAT_140003160,uVar7,
+                      (char)puVar6);
+      }
+    }
+    else {
+      FUN_140002900(plVar5,0,puVar6);
+      local_64 = 3;
+      local_68 = 0x10;
+      local_60 = 0xfffffffffe363c80;
+      uVar3 = (*(code *)PTR__guard_dispatch_icall_1400030b8)(DAT_140004360,uVar3);
+      iVar2 = (*(code *)PTR__guard_dispatch_icall_1400030b8)(DAT_140004360,uVar3,0,0x32c004);
+      if (iVar2 < 0) {
+        if ((undefined **)PTR_LOOP_140004030 != &PTR_LOOP_140004030) {
+          FUN_14000152c(*(undefined8 *)(PTR_LOOP_140004028 + 0x40),2,5,0x22,&DAT_140003160,uVar7,
+                        (char)iVar2);
+        }
+      }
+      else {
+        if ((undefined **)PTR_LOOP_140004030 != &PTR_LOOP_140004030) {
+          FUN_140001884(*(undefined8 *)(PTR_LOOP_140004028 + 0x40),4,5,0x23,&DAT_140003160,uVar7,
+                        (char)*plVar5,(char)*(undefined4 *)((longlong)plVar5 + 4),(char)plVar5[1]);
+        }
+        if ((int)*plVar5 != 0x426f6541) {
+          if ((undefined **)PTR_LOOP_140004030 != &PTR_LOOP_140004030) {
+            FUN_14000164c(*(undefined8 *)(PTR_LOOP_140004028 + 0x40),2,5,0x24,&DAT_140003160,uVar7);
+          }
+          iVar2 = -0x3febfff1;
+        }
+      }
+    }
+  }
+  if ((iVar2 < 0) || (param_3 == (undefined8 *)0x0)) {
+    if (plVar5 != (longlong *)0x0) {
+      ExFreePoolWithTag(plVar5,0x636c654f);
+    }
+  }
+  else {
+    *param_3 = plVar5;
+  }
+  if (((undefined **)PTR_LOOP_140004030 != &PTR_LOOP_140004030) &&
+     (*(short *)(PTR_LOOP_140004028 + 0x48) != 0)) {
+    FUN_140001374(*(undefined8 *)(PTR_LOOP_140004028 + 0x40),5,5,0x25,&DAT_140003160);
+  }
+  return iVar2;
+}
+
+  
+2026-12-01 21:02:53 INFO  (HeadlessAnalyzer) REPORT: Save succeeded for processed file: /acpibridge.sys  
+2026-12-01 21:39:22 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 21:39:22 INFO  (LoggingInitialization) Using log file: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 21:39:22 INFO  (Preferences) Loading user preferences: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 21:47:55 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 21:47:55 INFO  (LoggingInitialization) Using log file: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 21:47:55 INFO  (Preferences) Loading user preferences: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 21:48:06 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 21:48:06 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 21:48:06 INFO  (ClassSearcher) Class search complete (841 ms)  
+2026-12-01 21:48:07 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 21:48:07 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 21:48:07 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 21:48:07 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-01 21:48:07 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-01 21:48:07 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the Java default trust store.  
+2026-12-01 21:48:07 INFO  (GhidraRun) User xian started Ghidra.  
+2026-12-01 21:48:07 INFO  (GhidraRun) User settings directory: /storage/项目/Rea-Hasee/ghidra-config/xian-ghidra/ghidra_12.2_DEV  
+2026-12-01 21:48:07 INFO  (GhidraRun) User temp directory: /tmp/xian-ghidra  
+2026-12-01 21:48:07 INFO  (GhidraRun) User cache directory: /var/tmp/xian-ghidra  
+2026-12-01 21:48:07 DEBUG (RecoverySnapshotMgrPlugin) Recovery snapshot timer set to 5 minute(s)  
+2026-12-01 21:48:07 INFO  (DefaultProject) Opening project: /storage/项目/Rea-Hasee/ghidra-proj/ReaHasee  
+2026-12-01 21:48:08 INFO  (GhidraRun) Ghidra startup complete (12567 ms)  

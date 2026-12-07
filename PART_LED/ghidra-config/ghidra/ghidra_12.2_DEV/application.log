@@ -1,0 +1,129 @@
+2026-11-17 11:58:48 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-17 11:58:48 INFO  (LoggingInitialization) Using log file: /home/xian/.config/ghidra/ghidra_12.2_DEV/application.log  
+2026-11-17 11:58:48 INFO  (Preferences) Loading user preferences: /home/xian/.config/ghidra/ghidra_12.2_DEV/preferences  
+2026-11-17 11:58:48 INFO  (Preferences) Loading previous preferences: /home/xian/.config/ghidra/ghidra_12.1.2_DEV/preferences  
+2026-11-17 11:58:50 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-17 11:58:50 INFO  (ClassSearcher) Searching for classes...  
+2026-11-17 11:58:51 INFO  (ClassSearcher) Class search complete (831 ms)  
+2026-11-17 11:58:51 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-17 11:58:51 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-17 11:58:51 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-17 11:58:51 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 120 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-17 11:58:51 INFO  (DefaultTrustManagerFactory) Loaded 120 trusted CA certificates from the OS trust store.  
+2026-11-17 11:58:51 INFO  (DefaultTrustManagerFactory) Loaded 120 trusted CA certificates from the Java default trust store.  
+2026-11-17 11:58:51 INFO  (GhidraRun) User xian started Ghidra.  
+2026-11-17 11:58:51 INFO  (GhidraRun) User settings directory: /home/xian/.config/ghidra/ghidra_12.2_DEV  
+2026-11-17 11:58:51 INFO  (GhidraRun) User temp directory: /tmp/xian-ghidra  
+2026-11-17 11:58:51 INFO  (GhidraRun) User cache directory: /var/tmp/xian-ghidra  
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) No tools found; Installing default tools  
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) Found the following default tools:   
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) -Debugger - defaultTools/Debugger.tool  
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) -CodeBrowser - defaultTools/CodeBrowser.tool  
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) -Version Tracking - defaultTools/VersionTracking.tool  
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) -Emulator - defaultTools/Emulator.tool  
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) Found existing tools; merging existing tools:   
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) -Debugger - /home/xian/.config/ghidra/ghidra_12.1.2_DEV/tools/_debugger.tcd  
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) -CodeBrowser - /home/xian/.config/ghidra/ghidra_12.1.2_DEV/tools/_code_browser.tcd  
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) -Version Tracking - /home/xian/.config/ghidra/ghidra_12.1.2_DEV/tools/_version _tracking.tcd  
+2026-11-17 11:58:52 DEBUG (DefaultProjectManager) -Emulator - /home/xian/.config/ghidra/ghidra_12.1.2_DEV/tools/_emulator.tcd  
+2026-11-17 11:58:52 DEBUG (RecoverySnapshotMgrPlugin) Recovery snapshot timer set to 5 minute(s)  
+2026-11-17 11:58:52 INFO  (GhidraRun) Ghidra startup complete (5205 ms)  
+2026-11-17 12:25:59 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-17 12:25:59 INFO  (LoggingInitialization) Using log file: /home/xian/.config/ghidra/ghidra_12.2_DEV/application.log  
+2026-11-17 12:25:59 INFO  (Preferences) Loading user preferences: /home/xian/.config/ghidra/ghidra_12.2_DEV/preferences  
+2026-11-17 12:25:59 INFO  (Preferences) Loading previous preferences: /home/xian/.config/ghidra/ghidra_12.1.2_DEV/preferences  
+2026-11-17 12:25:59 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-17 12:25:59 INFO  (ClassSearcher) Searching for classes...  
+2026-11-17 12:26:00 INFO  (ClassSearcher) Class search complete (823 ms)  
+2026-11-17 12:26:00 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-17 12:26:00 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-17 12:26:00 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-17 12:26:00 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 120 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-17 12:26:00 INFO  (DefaultTrustManagerFactory) Loaded 120 trusted CA certificates from the OS trust store.  
+2026-11-17 12:26:00 INFO  (DefaultTrustManagerFactory) Loaded 120 trusted CA certificates from the Java default trust store.  
+2026-11-17 12:26:00 INFO  (GhidraRun) User xian started Ghidra.  
+2026-11-17 12:26:00 INFO  (GhidraRun) User settings directory: /home/xian/.config/ghidra/ghidra_12.2_DEV  
+2026-11-17 12:26:00 INFO  (GhidraRun) User temp directory: /tmp/xian-ghidra  
+2026-11-17 12:26:00 INFO  (GhidraRun) User cache directory: /var/tmp/xian-ghidra  
+2026-11-17 12:26:01 DEBUG (RecoverySnapshotMgrPlugin) Recovery snapshot timer set to 5 minute(s)  
+2026-11-17 12:26:01 INFO  (GhidraRun) Ghidra startup complete (2026 ms)  
+2026-11-17 12:27:19 INFO  (ExtensionTableDialog) Extensions Changed!: Please restart Ghidra for extension changes to take effect.  
+2026-11-17 12:27:27 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-11-17 12:27:27 INFO  (LoggingInitialization) Using log file: /home/xian/.config/ghidra/ghidra_12.2_DEV/application.log  
+2026-11-17 12:27:27 INFO  (Preferences) Loading user preferences: /home/xian/.config/ghidra/ghidra_12.2_DEV/preferences  
+2026-11-17 12:27:27 INFO  (Preferences) Loading previous preferences: /home/xian/.config/ghidra/ghidra_12.1.2_DEV/preferences  
+2026-11-17 12:27:28 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-11-17 12:27:28 INFO  (ClassSearcher) Searching for classes...  
+2026-11-17 12:27:28 INFO  (ClassSearcher) Class search complete (840 ms)  
+2026-11-17 12:27:28 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-11-17 12:27:28 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-11-17 12:27:28 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-11-17 12:27:29 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 120 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-11-17 12:27:29 INFO  (DefaultTrustManagerFactory) Loaded 120 trusted CA certificates from the OS trust store.  
+2026-11-17 12:27:29 INFO  (DefaultTrustManagerFactory) Loaded 120 trusted CA certificates from the Java default trust store.  
+2026-11-17 12:27:29 INFO  (GhidraRun) User xian started Ghidra.  
+2026-11-17 12:27:29 INFO  (GhidraRun) User settings directory: /home/xian/.config/ghidra/ghidra_12.2_DEV  
+2026-11-17 12:27:29 INFO  (GhidraRun) User temp directory: /tmp/xian-ghidra  
+2026-11-17 12:27:29 INFO  (GhidraRun) User cache directory: /var/tmp/xian-ghidra  
+2026-11-17 12:27:29 INFO  (GhidraMCPPlugin) ============================================  
+2026-11-17 12:27:29 INFO  (GhidraMCPPlugin) GhidraMCP 7.0.0 (build 20261021-191313, 20261021-191313)  
+2026-11-17 12:27:29 INFO  (GhidraMCPPlugin) ============================================  
+2026-11-17 12:27:29 INFO  (GhidraMCPPlugin) GhidraMCP: No server credentials configured — GUI auth will be used  
+2026-11-17 12:27:29 INFO  (GhidraMCPPlugin) GhidraMCP strict naming enforcement: true  
+2026-11-17 12:27:29 INFO  (GhidraMCPPlugin) Endpoints: 205  
+2026-11-17 12:27:29 INFO  (ServerManager) Registered tool 2104913420 (total: 1)  
+2026-11-17 12:27:29 INFO  (UdsHttpServer) UDS HTTP server listening on /run/user/1000/ghidra-mcp/ghidra-28218.sock  
+2026-11-17 12:27:29 INFO  (McpHttpServer) GhidraMCP TCP server listening on 127.0.0.1:8089  
+2026-11-17 12:27:29 INFO  (GhidraMCPPlugin) GhidraMCP UDS server active at /run/user/1000/ghidra-mcp/ghidra-28218.sock  
+2026-11-17 12:27:29 INFO  (GhidraMCPPlugin) GhidraMCP TCP server active on port 8089  
+2026-11-17 12:27:29 DEBUG (RecoverySnapshotMgrPlugin) Recovery snapshot timer set to 5 minute(s)  
+2026-11-17 12:27:29 INFO  (GhidraRun) Ghidra startup complete (2167 ms)  
+2026-11-17 12:27:35 INFO  (GhidraMCPPlugin$4) GhidraMCP: GhidraMCP Server Status
+
+UDS: Running (/run/user/1000/ghidra-mcp/ghidra-28218.sock)
+TCP: Running (port 8089)
+Strict naming enforcement: true
+Version: 7.0.0 (build 20261021-191313, 20261021-191313)
+Endpoints: 205  
+2026-11-17 21:07:41 ERROR (GhidraObjectInputFilter) Rejected class serialization(not allowed): javax.management.ObjectName  (see Ghidra/Framework/FileSystem/data/serialFilterREADME.md)  
+2026-11-17 21:07:42 ERROR (GhidraObjectInputFilter) Rejected class serialization(not allowed): javax.management.ObjectName  (see Ghidra/Framework/FileSystem/data/serialFilterREADME.md)  
+2026-11-17 23:20:57 INFO  (ServerManager) Deregistered tool 2104913420 (remaining: 0)  
+2026-11-17 23:20:57 INFO  (McpHttpServer) GhidraMCP TCP server stopped  
+2026-11-17 23:20:57 INFO  (UdsHttpServer) UDS HTTP server stopped  
+2026-12-01 18:49:52 INFO  (LoggingInitialization) Using log config file: jar:file:/opt/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-12-01 18:49:52 INFO  (LoggingInitialization) Using log file: /home/xian/.config/ghidra/ghidra_12.2_DEV/application.log  
+2026-12-01 18:49:52 INFO  (Preferences) Loading user preferences: /home/xian/.config/ghidra/ghidra_12.2_DEV/preferences  
+2026-12-01 18:49:52 INFO  (Preferences) Loading previous preferences: /home/xian/.config/ghidra/ghidra_12.1.2_DEV/preferences  
+2026-12-01 18:49:53 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-12-01 18:49:53 INFO  (ClassSearcher) Searching for classes...  
+2026-12-01 18:49:53 INFO  (ClassSearcher) Class search complete (834 ms)  
+2026-12-01 18:49:53 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-12-01 18:49:54 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-12-01 18:49:54 INFO  (SecureRandomFactory) Random Number Generator initialization complete: NativePRNGNonBlocking  
+2026-12-01 18:49:54 INFO  (UnixSystemTrustKeyStoreUtil) Loaded 115 trusted CA certificate(s) from /etc/ssl/certs/ca-certificates.crt  
+2026-12-01 18:49:54 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the OS trust store.  
+2026-12-01 18:49:54 INFO  (DefaultTrustManagerFactory) Loaded 115 trusted CA certificates from the Java default trust store.  
+2026-12-01 18:49:54 INFO  (GhidraRun) User xian started Ghidra.  
+2026-12-01 18:49:54 INFO  (GhidraRun) User settings directory: /home/xian/.config/ghidra/ghidra_12.2_DEV  
+2026-12-01 18:49:54 INFO  (GhidraRun) User temp directory: /tmp/xian-ghidra  
+2026-12-01 18:49:54 INFO  (GhidraRun) User cache directory: /var/tmp/xian-ghidra  
+2026-12-01 18:49:54 INFO  (GhidraMCPPlugin) ============================================  
+2026-12-01 18:49:54 INFO  (GhidraMCPPlugin) GhidraMCP 7.0.0 (build 20261021-191313, 20261021-191313)  
+2026-12-01 18:49:54 INFO  (GhidraMCPPlugin) ============================================  
+2026-12-01 18:49:54 INFO  (GhidraMCPPlugin) GhidraMCP: No server credentials configured — GUI auth will be used  
+2026-12-01 18:49:54 INFO  (GhidraMCPPlugin) GhidraMCP strict naming enforcement: true  
+2026-12-01 18:49:54 INFO  (GhidraMCPPlugin) Endpoints: 205  
+2026-12-01 18:49:54 INFO  (ServerManager) Registered tool 942779915 (total: 1)  
+2026-12-01 18:49:54 INFO  (UdsHttpServer) UDS HTTP server listening on /run/user/1000/ghidra-mcp/ghidra-17925.sock  
+2026-12-01 18:49:54 INFO  (McpHttpServer) GhidraMCP TCP server listening on 127.0.0.1:8089  
+2026-12-01 18:49:54 INFO  (GhidraMCPPlugin) GhidraMCP UDS server active at /run/user/1000/ghidra-mcp/ghidra-17925.sock  
+2026-12-01 18:49:54 INFO  (GhidraMCPPlugin) GhidraMCP TCP server active on port 8089  
+2026-12-01 18:49:54 DEBUG (RecoverySnapshotMgrPlugin) Recovery snapshot timer set to 5 minute(s)  
+2026-12-01 18:49:54 INFO  (GhidraRun) Ghidra startup complete (2998 ms)  
+2026-12-01 18:50:08 INFO  (GhidraMCPPlugin$4) GhidraMCP: GhidraMCP Server Status
+
+UDS: Running (/run/user/1000/ghidra-mcp/ghidra-17925.sock)
+TCP: Running (port 8089)
+Strict naming enforcement: true
+Version: 7.0.0 (build 20261021-191313, 20261021-191313)
+Endpoints: 205  

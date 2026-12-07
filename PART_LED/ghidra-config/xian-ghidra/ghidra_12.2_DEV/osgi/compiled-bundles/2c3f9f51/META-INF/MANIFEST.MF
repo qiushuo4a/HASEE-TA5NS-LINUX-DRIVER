@@ -1,0 +1,15 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Created-By: 25.0.5.1 (Arch Linux)
+Tool: Bnd-7.0.0.202310060912
+Bnd-LastModified: 1796130090221
+Import-Package: ghidra.app.decompiler,ghidra.app.script,ghidra.program.m
+ odel.address,ghidra.program.model.listing,ghidra.program.model.mem,ghid
+ ra.program.model.symbol,ghidra.util.task,java.lang,java.lang.invoke,jav
+ a.util,ghidra.app.plugin.core.osgi
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version>=25))"
+Bundle-SymbolicName: 2c3f9f51
+Bundle-Version: 1.0
+Bundle-Name: 2c3f9f51
+Bundle-Activator: GeneratedActivator
+

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+                                                    <wap-provisioningdoc>
+                                                      <characteristic type="AppInstall">   
+                                                        <characteristic type="AppxPackage">
+                                                          <parm name="AppXPath" value="C:\PROGRAMS\CommonFiles\Xaps\eee89047a077404e8ec37575c81b176e.appxbundle" />
+                                                          <parm name="LicensePath" value="C:\PROGRAMS\CommonFiles\Xaps\eee89047a077404e8ec37575c81b176e_License1.xml" />
+                                                        </characteristic>
+                                                      </characteristic>
+                                                    </wap-provisioningdoc>

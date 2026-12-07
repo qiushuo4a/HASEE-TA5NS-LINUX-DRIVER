@@ -1,0 +1,25 @@
+Package: clevo-kbd
+Version: 1.0.0
+Architecture: amd64
+Maintainer: Rea-Hasee reverse engineering <noreply@localhost>
+Section: utils
+Priority: optional
+Depends: dkms (>= 2.8), kmod
+Recommends: linux-headers-generic
+Description: Keyboard backlight control for Clevo/Insyde DCHU machines
+ Adds a small DKMS kernel module and the ledctl tool to drive the keyboard
+ backlight of Clevo/Insyde laptops whose keyboard is the "15 colour zone
+ RGB" type (Kb_Type = 6).
+ .
+ The LED state is reached through the ACPI method \_SB.DCHU._DSM with UUID
+ 93f224e4-fbdc-4bbf-add6-db71bdc0afad and function index 103.  The payload
+ must be passed as a nested Package{Buffer(256)}; the 32-bit command word is
+ the first four bytes of that buffer.
+ .
+ Because the kernel module is built against the running kernel, it is
+ shipped as DKMS source and rebuilt automatically on kernel upgrades.  The
+ ledctl userspace tool is kernel-version independent.
+ .
+ The module refuses to load on machines without \_SB.DCHU and sends nothing
+ unless userspace issues an ioctl.  All LED state lives in EC RAM and is
+ lost on reboot.

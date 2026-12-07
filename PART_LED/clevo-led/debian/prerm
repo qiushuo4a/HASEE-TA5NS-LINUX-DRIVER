@@ -1,0 +1,25 @@
+#!/bin/sh
+# prerm for clevo-kbd: unload and unregister from DKMS.
+set -e
+
+VERSION="1.0.0"
+NAME="clevo-kbd"
+
+DKMS=/usr/sbin/dkms
+RMMOD=/sbin/rmmod
+[ -x "$RMMOD" ] || RMMOD=/usr/sbin/rmmod
+
+case "$1" in
+remove|upgrade|deconfigure)
+	if [ -x "$RMMOD" ]; then
+		"$RMMOD" clevo_kbd >/dev/null 2>&1 || true
+	fi
+	if [ -x "$DKMS" ]; then
+		"$DKMS" remove -m "$NAME" -v "$VERSION" --all >/dev/null 2>&1 || true
+	fi
+	;;
+failed-upgrade)
+	;;
+esac
+
+exit 0

@@ -1,0 +1,5 @@
+@echo off
+cd /d "%~dp0"
+
+@echo install App
+Dism /Online /Add-ProvisionedAppxPackage /PackagePath:Flexikey.appxbundle /LicensePath:Flexikey_License1.xml /Region="all"
