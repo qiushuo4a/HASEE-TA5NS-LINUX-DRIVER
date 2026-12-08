@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN" "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Rea-Hasee</vendor>
+  <action id="org.reahasee.control-center.control">
+    <description>Control Hasee laptop fans, performance and keyboard lighting</description>
+    <description xml:lang="zh_CN">调整神舟笔记本风扇、性能和键盘灯光</description>
+    <message>Authorization is required to change laptop hardware settings</message>
+    <message xml:lang="zh_CN">调整笔记本硬件设置需要授权</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

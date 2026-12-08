@@ -1,0 +1,90 @@
+#!/bin/sh
+set -eu
+NAME=clevo-kbd
+VERSION=2.0.0
+# MX buildiso may wrap dkms and append additional -k options. Use its real
+# implementation for explicit per-kernel operations when available.
+DKMS=/usr/sbin/dkms
+[ ! -x /usr/sbin/dkms.real ] || DKMS=/usr/sbin/dkms.real
+
+case "${1:-}" in
+    configure)
+        if [ ! -x "$DKMS" ]; then
+            echo "clevo-kbd-dkms: dkms is missing; install the declared dependency." >&2
+            exit 1
+        fi
+        # Only the known superseded release is removed. DKMS manages its own
+        # registry and module files; no hand-written rm of DKMS trees is used.
+        if [ -d /var/lib/dkms/clevo-kbd/1.0.0 ]; then
+            "$DKMS" remove -m "$NAME" -v 1.0.0 --all || {
+                echo "clevo-kbd-dkms: old DKMS 1.0.0 could not be fully removed; review dkms status." >&2
+            }
+        fi
+        if [ ! -e /var/lib/dkms/clevo-kbd/2.0.0/source ]; then
+            "$DKMS" add -m "$NAME" -v "$VERSION"
+        fi
+        current=$(uname -r)
+        current_headers=no
+        failed=no
+        for modules in /lib/modules/*; do
+            [ -d "$modules" ] || continue
+            kernel=${modules##*/}
+            [ -f "$modules/build/Makefile" ] || continue
+            [ "$kernel" != "$current" ] || current_headers=yes
+            if "$DKMS" build -m "$NAME" -v "$VERSION" -k "$kernel"; then
+                if ! "$DKMS" install -m "$NAME" -v "$VERSION" -k "$kernel"; then
+                    failed=yes
+                fi
+            else
+                failed=yes
+            fi
+        done
+        if [ "$current_headers" = no ]; then
+            echo "clevo-kbd-dkms: headers for running kernel $current are missing. Install linux-headers-$current, then run dkms autoinstall." >&2
+        fi
+        if [ "$failed" = yes ]; then
+            echo "clevo-kbd-dkms: a DKMS build/install failed; inspect /var/lib/dkms/clevo-kbd/2.0.0/*/log/make.log and rerun dkms autoinstall." >&2
+            exit 1
+        fi
+
+        if command -v udevadm >/dev/null 2>&1; then
+            udevadm control --reload-rules >/dev/null 2>&1 || true
+            udevadm trigger --action=change --sysname-match=clevo_kbd >/dev/null 2>&1 || true
+        fi
+        if [ -e /etc/udev/rules.d/99-clevo-kbd.rules ]; then
+            echo "clevo-kbd-dkms: /etc/udev/rules.d/99-clevo-kbd.rules overrides the packaged root-only rule; review this administrator file." >&2
+        fi
+        if [ -c /dev/clevo_kbd ]; then
+            chown root:root /dev/clevo_kbd
+            chmod 0600 /dev/clevo_kbd
+            if command -v setfacl >/dev/null 2>&1; then
+                setfacl -b /dev/clevo_kbd || true
+            fi
+        fi
+        # Never unload a live firmware transport during upgrade. Old clevo-kbd
+        # 1.0.0's own prerm may try to unload it before this script is invoked.
+        if [ -d /sys/module/clevo_kbd ]; then
+            loaded=unknown
+            if [ -r /sys/module/clevo_kbd/version ]; then
+                IFS= read -r loaded < /sys/module/clevo_kbd/version || true
+            fi
+            if [ "$loaded" != "$VERSION" ]; then
+                echo "clevo-kbd-dkms: a previous clevo_kbd is still loaded. REBOOT to activate 2.0.0 and its CAP_SYS_ADMIN check; no forced unload was attempted." >&2
+                if [ -d /run ]; then
+                    touch /run/reboot-required
+                    if ! grep -qxF clevo-kbd-dkms /run/reboot-required.pkgs 2>/dev/null; then
+                        printf '%s\n' clevo-kbd-dkms >> /run/reboot-required.pkgs
+                    fi
+                fi
+            fi
+        else
+            # ENODEV on a build/test VM is expected and does not break install.
+            if ! modprobe clevo_kbd; then
+                echo "clevo-kbd-dkms: module not loaded (unsupported/virtual hardware, missing running-kernel build, or Secure Boot). The application diagnostics remain available." >&2
+            fi
+        fi
+        ;;
+    abort-upgrade|abort-remove|abort-deconfigure)
+        ;;
+esac
+exit 0

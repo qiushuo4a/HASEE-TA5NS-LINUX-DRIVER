@@ -1,0 +1,57 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+    configure)
+        # This is authorization infrastructure, not automatic user enrollment.
+        if ! getent group hasee-control >/dev/null; then
+            addgroup --system hasee-control
+        fi
+        for directory in /run/hasee-control /var/lib/hasee-control; do
+            if [ -L "$directory" ] || { [ -e "$directory" ] && [ ! -d "$directory" ]; }; then
+                echo "hasee-control: unsafe service directory $directory" >&2
+                exit 1
+            fi
+        done
+        install -d -o root -g root -m 0755 /run/hasee-control
+        install -d -o root -g root -m 0700 /var/lib/hasee-control
+
+        # The former oneshot service must not race with the new broker.
+        if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+            systemctl disable --now clevoctl.service >/dev/null 2>&1 || true
+            systemctl daemon-reload || true
+            if command -v deb-systemd-helper >/dev/null 2>&1; then
+                deb-systemd-helper unmask hasee-control.service >/dev/null || true
+                if [ -z "${2:-}" ] || deb-systemd-helper --quiet was-enabled hasee-control.service; then
+                    deb-systemd-helper enable hasee-control.service >/dev/null || true
+                else
+                    deb-systemd-helper update-state hasee-control.service >/dev/null || true
+                fi
+            fi
+        fi
+        if command -v update-rc.d >/dev/null 2>&1; then
+            update-rc.d -f clevoctl remove >/dev/null 2>&1 || true
+            update-rc.d hasee-control defaults >/dev/null
+        fi
+
+        if [ -d /etc/clevoctl ]; then
+            echo "hasee-control: preserved /etc/clevoctl; review the migration guide before importing old settings." >&2
+        fi
+        if [ -f /etc/rc.local ] && grep -Eq 'clevoctl|ledctl|clevo_kbd' /etc/rc.local; then
+            echo "hasee-control: preserved /etc/rc.local. Migrate its old clevoctl/ledctl hooks to the new restore setting to avoid duplicate writes." >&2
+        fi
+        echo "hasee-control: desktop active sessions are authorized by polkit. For SSH, an administrator may explicitly add a user to group hasee-control; no users were added."
+
+        # invoke-rc.d respects policy-rc.d and selects the actual init system.
+        if command -v invoke-rc.d >/dev/null 2>&1; then
+            invoke-rc.d hasee-control start || {
+                echo "hasee-control: service did not start; inspect the init status/logs. A missing DCHU device is shown by the client diagnostics." >&2
+            }
+        fi
+        ;;
+    abort-upgrade|abort-remove|abort-deconfigure)
+        if command -v invoke-rc.d >/dev/null 2>&1; then
+            invoke-rc.d hasee-control start || true
+        fi
+        ;;
+esac
+exit 0

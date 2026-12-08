@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=神舟控制中心
+Name[en]=Hasee Control Center
+GenericName=笔记本性能与灯光设置
+GenericName[en]=Laptop performance and lighting settings
+Comment=调整性能、风扇与键盘灯光
+Comment[en]=Manage performance, fans and keyboard lighting
+Exec=hasee-control-center
+Icon=org.reahasee.ControlCenter
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=Hasee;Clevo;神舟;风扇;性能;键盘;灯光;LED;
+StartupNotify=true
+StartupWMClass=org.reahasee.ControlCenter

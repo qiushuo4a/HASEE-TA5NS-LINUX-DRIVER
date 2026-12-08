@@ -1,0 +1,3 @@
+# Raw ACPI access belongs to the root broker; ordinary users use its socket.
+# This replaces the old same-name uaccess rule from clevo-kbd 1.0.0.
+SUBSYSTEM=="misc", KERNEL=="clevo_kbd", TAG-="uaccess", OWNER:="root", GROUP:="root", MODE:="0600"

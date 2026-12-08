@@ -1,0 +1,29 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          hasee-control
+# Required-Start:    $local_fs $remote_fs $syslog dbus
+# Required-Stop:     $remote_fs $syslog dbus
+# Should-Start:      polkit
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: Hasee hardware control broker
+# Description:       Authenticated fan, performance and LED control service.
+### END INIT INFO
+set -eu
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+HELPER=/usr/lib/hasee-control-center/service_helper.py
+[ -r "$HELPER" ] || exit 0
+case "${1:-}" in
+    start)
+        # Absence of DCHU is diagnostic, not a reason to lose the GUI service.
+        modprobe clevo_kbd >/dev/null 2>&1 || true
+        exec /usr/bin/python3 -I "$HELPER" start
+        ;;
+    stop|status|restart|force-reload|try-restart)
+        exec /usr/bin/python3 -I "$HELPER" "$1"
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|status|restart|force-reload|try-restart}" >&2
+        exit 2
+        ;;
+esac

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+    remove|deconfigure)
+        DKMS=/usr/sbin/dkms
+        [ ! -x /usr/sbin/dkms.real ] || DKMS=/usr/sbin/dkms.real
+        if [ -x "$DKMS" ] && [ -d /var/lib/dkms/clevo-kbd/2.0.0 ]; then
+            "$DKMS" remove -m clevo-kbd -v 2.0.0 --all || {
+                echo "clevo-kbd-dkms: unable to unregister every kernel build; review dkms status." >&2
+            }
+        fi
+        if [ -d /sys/module/clevo_kbd ]; then
+            echo "clevo-kbd-dkms: clevo_kbd remains loaded until reboot; it was not forcibly unloaded." >&2
+        fi
+        ;;
+    upgrade|failed-upgrade)
+        # A same-version reinstall must not unregister an in-use DKMS build.
+        ;;
+esac
+exit 0

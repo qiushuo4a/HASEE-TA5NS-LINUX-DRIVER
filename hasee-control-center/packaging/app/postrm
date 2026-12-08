@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+    remove|purge|disappear)
+        if command -v deb-systemd-helper >/dev/null 2>&1; then
+            deb-systemd-helper mask hasee-control.service >/dev/null || true
+        fi
+        ;;
+esac
+case "${1:-}" in
+    purge)
+        if command -v update-rc.d >/dev/null 2>&1; then
+            update-rc.d -f hasee-control remove >/dev/null || true
+        fi
+        if command -v deb-systemd-helper >/dev/null 2>&1; then
+            deb-systemd-helper purge hasee-control.service >/dev/null || true
+            deb-systemd-helper unmask hasee-control.service >/dev/null || true
+        fi
+        # Keep administrator authorization and saved hardware configuration.
+        # In particular, never remove /etc/clevoctl or edit /etc/rc.local.
+        ;;
+esac
+if [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+exit 0

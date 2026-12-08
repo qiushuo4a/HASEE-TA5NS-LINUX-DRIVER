@@ -1,0 +1,2 @@
+All performance/fan/LED effects/brightness/toggle/zones/restore requests: OK
+GUI behavior validation: OK (deferred writes, pending edits, asynchronous apply, retained failures, offline/missing hardware diagnostics)

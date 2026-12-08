@@ -1,0 +1,8 @@
+make: 进入目录“/usr/src/linux-headers-6.12.118+deb13-amd64”
+  CC [M]  /home/xian/hasee-control-center-validation-20261208/kernel/clevo_kbd.o
+  MODPOST /home/xian/hasee-control-center-validation-20261208/kernel/Module.symvers
+  CC [M]  /home/xian/hasee-control-center-validation-20261208/kernel/clevo_kbd.mod.o
+  CC [M]  /home/xian/hasee-control-center-validation-20261208/kernel/.module-common.o
+  LD [M]  /home/xian/hasee-control-center-validation-20261208/kernel/clevo_kbd.ko
+  BTF [M] /home/xian/hasee-control-center-validation-20261208/kernel/clevo_kbd.ko
+make: 离开目录“/usr/src/linux-headers-6.12.118+deb13-amd64”

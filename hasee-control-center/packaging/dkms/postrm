@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+case "${1:-}" in
+    remove|purge|disappear)
+        if command -v depmod >/dev/null 2>&1; then
+            depmod -a >/dev/null 2>&1 || true
+        fi
+        if command -v udevadm >/dev/null 2>&1; then
+            udevadm control --reload-rules >/dev/null 2>&1 || true
+        fi
+        # Deliberately preserve /etc/clevoctl and all administrator boot hooks.
+        ;;
+esac
+exit 0

@@ -1,0 +1,8 @@
+#!/usr/bin/python3 -I
+from pathlib import Path
+import sys
+installed = Path('/usr/lib/hasee-control-center')
+source = Path(__file__).resolve().parent.parent / 'python'
+sys.path.insert(0, str(source if (source / 'hasee_control').is_dir() else installed))
+from hasee_control.cli import main
+sys.exit(main(compatibility='clevoctl'))

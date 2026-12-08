@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Explicit administrator authorization for SSH / non-seat sessions.
+// No user is added to this group during package installation.
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.reahasee.control-center.control" &&
+        subject.isInGroup("hasee-control")) {
+        return polkit.Result.YES;
+    }
+});

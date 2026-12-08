@@ -1,0 +1,27 @@
+test_demo_json_and_legacy_led_alias (test_control.CLITests.test_demo_json_and_legacy_led_alias) ... ok
+test_invalid_cli_range_exits_before_connecting (test_control.CLITests.test_invalid_cli_range_exits_before_connecting) ... ok
+test_color_encoding_and_brightness_low_byte (test_control.FirmwareTests.test_color_encoding_and_brightness_low_byte) ... ok
+test_curve_encoding_validates_last_segment_and_keeps_safe_mode (test_control.FirmwareTests.test_curve_encoding_validates_last_segment_and_keeps_safe_mode) ... ok
+test_effect_then_state_reload_is_valid (test_control.FirmwareTests.test_effect_then_state_reload_is_valid) ... ok
+test_four_performance_modes_and_coupled_fan_state (test_control.FirmwareTests.test_four_performance_modes_and_coupled_fan_state) ... ok
+test_invalid_requests_have_zero_hardware_effects (test_control.FirmwareTests.test_invalid_requests_have_zero_hardware_effects) ... ok
+test_invalid_saved_settings_do_not_apply (test_control.FirmwareTests.test_invalid_saved_settings_do_not_apply) ... 保存的设置无效，未自动应用：该模式在 CNH5S 上不可靠；仅可通过 CLI --expert 显式使用
+ok
+test_ioctl_layout_matches_legacy_c (test_control.FirmwareTests.test_ioctl_layout_matches_legacy_c) ... ok
+test_led_off_on_replays_saved_color_and_level (test_control.FirmwareTests.test_led_off_on_replays_saved_color_and_level) ... ok
+test_missing_hardware_does_not_silently_enter_demo (test_control.FirmwareTests.test_missing_hardware_does_not_silently_enter_demo) ... ok
+test_no_os_setting_survives_restore_without_epp (test_control.FirmwareTests.test_no_os_setting_survives_restore_without_epp) ... ok
+test_restore_order_is_performance_fan_offset_led (test_control.FirmwareTests.test_restore_order_is_performance_fan_offset_led) ... ok
+test_short_packet_is_rejected (test_control.FirmwareTests.test_short_packet_is_rejected) ... ok
+test_startup_does_not_write_default_settings (test_control.FirmwareTests.test_startup_does_not_write_default_settings) ... ok
+test_telemetry_is_big_endian_and_rpm_is_estimate (test_control.FirmwareTests.test_telemetry_is_big_endian_and_rpm_is_estimate) ... ok
+test_unstable_modes_are_not_automatically_restored (test_control.FirmwareTests.test_unstable_modes_are_not_automatically_restored) ... ok
+test_oversized_and_malformed_messages_are_bounded (test_control.IPCTests.test_oversized_and_malformed_messages_are_bounded) ... ok
+test_process_identity_is_current_kernel_identity (test_control.IPCTests.test_process_identity_is_current_kernel_identity) ... ok
+test_socket_denied_write_does_not_reach_hardware (test_control.IPCTests.test_socket_denied_write_does_not_reach_hardware) ... ok
+test_socket_read_and_authorized_write (test_control.IPCTests.test_socket_read_and_authorized_write) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.047s
+
+OK

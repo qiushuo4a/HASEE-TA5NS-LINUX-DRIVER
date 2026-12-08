@@ -1,0 +1,51 @@
+正在读取软件包列表...
+正在分析软件包的依赖关系树...
+正在读取状态信息...
+下列软件包将被【卸载】：
+  clevo-ctl clevo-kbd
+下列【新】软件包将被安装：
+  clevo-kbd-dkms hasee-control-center
+升级了 0 个软件包，新安装了 2 个软件包，要卸载 2 个软件包，有 26 个软件包未被升级。
+需要下载 0 B/265 kB 的归档。
+解压缩后会消耗 424 kB 的额外空间。
+获取:1 /home/xian/hasee-control-center-validation-20261208/clevo-kbd-dkms_2.0.0_all.deb clevo-kbd-dkms all 2.0.0 [121 kB]
+获取:2 /home/xian/hasee-control-center-validation-20261208/hasee-control-center_2.0.0_all.deb hasee-control-center all 2.0.0 [144 kB]
+(正在读取数据库 ... (正在读取数据库 ... 5%(正在读取数据库 ... 10%(正在读取数据库 ... 15%(正在读取数据库 ... 20%(正在读取数据库 ... 25%(正在读取数据库 ... 30%(正在读取数据库 ... 35%(正在读取数据库 ... 40%(正在读取数据库 ... 45%(正在读取数据库 ... 50%(正在读取数据库 ... 55%(正在读取数据库 ... 60%(正在读取数据库 ... 65%(正在读取数据库 ... 70%(正在读取数据库 ... 75%(正在读取数据库 ... 80%(正在读取数据库 ... 85%(正在读取数据库 ... 90%(正在读取数据库 ... 95%(正在读取数据库 ... 100%(正在读取数据库 ... 系统当前共安装有 274369 个文件和目录。)
+正在卸载 clevo-ctl (1.0.0) ...
+正在卸载 clevo-kbd (1.0.0) ...
+正在选中未选择的软件包 clevo-kbd-dkms。
+(正在读取数据库 ... (正在读取数据库 ... 5%(正在读取数据库 ... 10%(正在读取数据库 ... 15%(正在读取数据库 ... 20%(正在读取数据库 ... 25%(正在读取数据库 ... 30%(正在读取数据库 ... 35%(正在读取数据库 ... 40%(正在读取数据库 ... 45%(正在读取数据库 ... 50%(正在读取数据库 ... 55%(正在读取数据库 ... 60%(正在读取数据库 ... 65%(正在读取数据库 ... 70%(正在读取数据库 ... 75%(正在读取数据库 ... 80%(正在读取数据库 ... 85%(正在读取数据库 ... 90%(正在读取数据库 ... 95%(正在读取数据库 ... 100%(正在读取数据库 ... 系统当前共安装有 274355 个文件和目录。)
+准备解压 .../clevo-kbd-dkms_2.0.0_all.deb  ...
+正在解压 clevo-kbd-dkms (2.0.0) ...
+正在选中未选择的软件包 hasee-control-center。
+准备解压 .../hasee-control-center_2.0.0_all.deb  ...
+正在解压 hasee-control-center (2.0.0) ...
+正在设置 clevo-kbd-dkms (2.0.0) ...
+Creating symlink /var/lib/dkms/clevo-kbd/2.0.0/source -> /usr/src/clevo-kbd-2.0.0
+Sign command: /lib/modules/6.12.107+deb13-amd64/build/scripts/sign-file
+Signing key: /var/lib/dkms/mok.key
+Public certificate (MOK): /var/lib/dkms/mok.pub
+
+Building module(s)... done.
+Signing module /var/lib/dkms/clevo-kbd/2.0.0/build/./clevo_kbd.ko
+Installing /lib/modules/6.12.107+deb13-amd64/updates/dkms/clevo_kbd.ko.xz
+Running depmod.... done.
+Sign command: /lib/modules/6.12.118+deb13-amd64/build/scripts/sign-file
+Signing key: /var/lib/dkms/mok.key
+Public certificate (MOK): /var/lib/dkms/mok.pub
+
+Building module(s)... done.
+Signing module /var/lib/dkms/clevo-kbd/2.0.0/build/./clevo_kbd.ko
+Installing /lib/modules/6.12.118+deb13-amd64/updates/dkms/clevo_kbd.ko.xz
+Running depmod.... done.
+modprobe: ERROR: could not insert 'clevo_kbd': No such device
+clevo-kbd-dkms: module not loaded (unsupported/virtual hardware, missing running-kernel build, or Secure Boot). The application diagnostics remain available.
+正在设置 hasee-control-center (2.0.0) ...
+insserv: warning: could not find all dependencies for $dbus
+insserv: warning: could not find all dependencies for $dbus
+hasee-control: desktop active sessions are authorized by polkit. For SSH, an administrator may explicitly add a user to group hasee-control; no users were added.
+Started hasee-control (pid 25083)
+正在处理用于 desktop-file-utils (0.28-1) 的触发器 ...
+正在处理用于 hicolor-icon-theme (0.18-2) 的触发器 ...
+正在处理用于 gnome-menus (3.36.0-3) 的触发器 ...
+正在处理用于 mailcap (3.74) 的触发器 ...

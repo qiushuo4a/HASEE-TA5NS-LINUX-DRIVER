@@ -1,0 +1,167 @@
+{
+  "checks": [
+    {
+      "name": "root-owned bounded-API socket",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "socket directory protected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "state directory private",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unprivileged status diagnosis",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unauthorized write denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "invalid brightness rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "explicit headless group setup",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "group authorized fixed operation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "group cannot invoke arbitrary ACPI",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "state file root private",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "duplicate launch keeps live pidfile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "live daemon survives duplicate launch",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "commands": [
+    {
+      "args": [
+        "runuser",
+        "-u",
+        "nobody",
+        "--",
+        "/usr/bin/hasee-control",
+        "--json",
+        "status"
+      ],
+      "returncode": 3,
+      "stdout": "{\n  \"version\": \"2.0.0\",\n  \"available\": false,\n  \"backend\": \"hardware\",\n  \"machine\": \"HASEE\",\n  \"error\": \"未发现 /dev/clevo_kbd；请检查 DKMS、模块加载和本机 DCHU 支持\",\n  \"performance\": {\n    \"mode\": null,\n    \"epp\": [],\n    \"saved\": null\n  },\n  \"fan\": {\n    \"mode\": null,\n    \"mode_raw\": null,\n    \"fans\": [],\n    \"offset_percent\": null,\n    \"offset_source\": \"unknown\",\n    \"applied_this_session\": false\n  },\n  \"led\": {\n    \"keyboard_type\": null,\n    \"hardware_readback\": false,\n    \"state_source\": \"unknown\",\n    \"applied_this_session\": false,\n    \"enabled\": null,\n    \"brightness\": null,\n    \"color\": null,\n    \"mode\": null,\n    \"zones\": {}\n  },\n  \"restore_enabled\": false,\n  \"warnings\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "runuser",
+        "-u",
+        "nobody",
+        "--",
+        "/usr/bin/hasee-control",
+        "--json",
+        "fan",
+        "offset",
+        "10"
+      ],
+      "returncode": 1,
+      "stdout": "{\"ok\": false, \"error\": {\"code\": \"permission\", \"message\": \"当前会话无控制权限。请从本机活动桌面运行；SSH 用户需管理员加入 hasee-control 组\"}}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "runuser",
+        "-u",
+        "nobody",
+        "--",
+        "/usr/bin/hasee-control",
+        "--json",
+        "led",
+        "bright",
+        "9"
+      ],
+      "returncode": 2,
+      "stdout": "{\"ok\": false, \"error\": {\"code\": \"invalid\", \"message\": \"亮度 必须是 1–4 的整数\"}}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/sbin/usermod",
+        "-aG",
+        "hasee-control",
+        "xian"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "runuser",
+        "-u",
+        "xian",
+        "--",
+        "/usr/bin/hasee-control",
+        "--json",
+        "boot",
+        "disable"
+      ],
+      "returncode": 3,
+      "stdout": "{\n  \"version\": \"2.0.0\",\n  \"available\": false,\n  \"backend\": \"hardware\",\n  \"machine\": \"HASEE\",\n  \"error\": \"未发现 /dev/clevo_kbd；请检查 DKMS、模块加载和本机 DCHU 支持\",\n  \"performance\": {\n    \"mode\": null,\n    \"epp\": [],\n    \"saved\": null\n  },\n  \"fan\": {\n    \"mode\": null,\n    \"mode_raw\": null,\n    \"fans\": [],\n    \"offset_percent\": null,\n    \"offset_source\": \"unknown\",\n    \"applied_this_session\": false\n  },\n  \"led\": {\n    \"keyboard_type\": null,\n    \"hardware_readback\": false,\n    \"state_source\": \"unknown\",\n    \"applied_this_session\": false,\n    \"enabled\": null,\n    \"brightness\": null,\n    \"color\": null,\n    \"mode\": null,\n    \"zones\": {}\n  },\n  \"restore_enabled\": false,\n  \"warnings\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "runuser",
+        "-u",
+        "xian",
+        "--",
+        "/usr/bin/hasee-control",
+        "--json",
+        "raw",
+        "13",
+        "0"
+      ],
+      "returncode": 1,
+      "stdout": "{\"ok\": false, \"error\": {\"code\": \"permission\", \"message\": \"原始 ACPI 调用仅允许管理员使用\"}}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "/usr/bin/python3",
+        "-I",
+        "/usr/lib/hasee-control-center/daemon.py",
+        "--pid-file",
+        "/run/hasee-control/daemon.pid"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/usr/lib/hasee-control-center/hasee_control/daemon.py\", line 154, in main\n    fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nBlockingIOError: [Errno 11] Resource temporarily unavailable\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/usr/lib/hasee-control-center/daemon.py\", line 8, in <module>\n    main()\n    ~~~~^^\n  File \"/usr/lib/hasee-control-center/hasee_control/daemon.py\", line 156, in main\n    raise ControlError(\"后台服务已经运行\", \"busy\") from exc\nhasee_control.protocol.ControlError: 后台服务已经运行\n"
+    }
+  ],
+  "passed": true
+}
