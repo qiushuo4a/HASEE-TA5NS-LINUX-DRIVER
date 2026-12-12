@@ -7,7 +7,7 @@ import time
 
 from . import __version__
 from .client import ControlClient
-from .protocol import ControlError, FAN_MODES, LED_MODES, PERF_MODES, ZONES, validate
+from .protocol import ControlError, EPP_CHOICES, FAN_MODES, LED_MODES, PERF_MODES, ZONES, validate
 
 
 def number(text):
@@ -31,7 +31,13 @@ def parser():
     monitor.add_argument("interval", nargs="?", type=float, default=2.0, help="刷新秒数，最少 0.5")
     perf = commands.add_parser("perf")
     perf.add_argument("mode", nargs="?", choices=list(PERF_MODES) + ["balanced", "silent", "perf", "saver"])
-    perf.add_argument("--no-os", action="store_true", help="仅调整固件，不调整 CPU EPP")
+    perf.add_argument("--no-os", action="store_true", help="仅调整固件，不调整 CPU EPP/Pstate")
+    pstate = commands.add_parser("pstate", help="查看/预览/修改 Intel Pstate（自动安全钳位）")
+    pstate.add_argument("action", nargs="?", default="status", choices=["status", "preview", "set"])
+    pstate.add_argument("--no-turbo", choices=["on", "off"], help="禁用或允许 Turbo")
+    pstate.add_argument("--max", dest="max_pct", type=number, help="最大性能百分比（安全范围 10–100）")
+    pstate.add_argument("--min", dest="min_pct", type=number, help="最小性能百分比（安全范围 5–max）")
+    pstate.add_argument("--epp", choices=sorted(EPP_CHOICES), help="energy_performance_preference")
     fan = commands.add_parser("fan").add_subparsers(dest="fan_command", required=True)
     fan.add_parser("status")
     fm = fan.add_parser("mode")
@@ -117,6 +123,23 @@ def operation(a):
             return "status", {}
         mode = {"balanced": "entertainment", "silent": "quiet", "perf": "performance", "saver": "powersave"}.get(a.mode, a.mode)
         return "perf.set", {"mode": mode, "no_os": a.no_os}
+    if command == "pstate":
+        if a.action == "status":
+            return "status", {}
+        args = {}
+        if a.no_turbo is not None:
+            args["no_turbo"] = a.no_turbo == "on"
+        if a.max_pct is not None:
+            args["max_perf_pct"] = a.max_pct
+        if a.min_pct is not None:
+            args["min_perf_pct"] = a.min_pct
+        if a.epp is not None:
+            args["epp"] = a.epp
+        if a.action == "preview":
+            return "pstate.preview", args
+        if not args:
+            raise ControlError("pstate set 至少需要 --max、--min、--no-turbo 或 --epp 之一", "invalid")
+        return "pstate.set", args
     if command == "fan":
         sub = a.fan_command
         if sub == "status":
@@ -166,6 +189,23 @@ def operation(a):
     raise ControlError("操作不受支持", "invalid")
 
 
+def display_preview(data):
+    if not data.get("available"):
+        print(f"Intel Pstate 不可用：{data.get('reason') or '未启用'}")
+        return
+    current, target = data["current"], data["target"]
+    print("Intel Pstate 预览（尚未写入）")
+    print(f"  当前：max {current['max_perf_pct']}% · min {current['min_perf_pct']}% · "
+          f"Turbo {'禁用' if current['no_turbo'] else '允许'} · 驱动 {current['driver']}/{current['status']}")
+    print(f"  目标：max {target['max_perf_pct']}% · min {target['min_perf_pct']}% · "
+          f"Turbo {'禁用' if target['no_turbo'] else '允许'} · EPP {target.get('epp') or '保持当前'}")
+    if data.get("clamped"):
+        print("  安全钳位：" + "，".join(f"{key}={value}" for key, value in data["clamped"].items()))
+    else:
+        print("  安全钳位：无")
+    print("  实际写入时服务端会再次钳位并读回验证。")
+
+
 def display(data):
     if "available" not in data:
         print(json.dumps(data, ensure_ascii=False, indent=2))
@@ -176,6 +216,12 @@ def display(data):
     if data["error"]:
         print(f"硬件不可用：{data['error']}")
     print(f"性能模式：{data['performance']['mode'] or '未知'}  EPP：{', '.join(data['performance']['epp']) or '不支持'}")
+    pstate = data.get("pstate") or {}
+    if pstate.get("available"):
+        print(f"Intel Pstate：max {pstate['max_perf_pct']}% · min {pstate['min_perf_pct']}% · "
+              f"Turbo {'禁用' if pstate['no_turbo'] else '允许'} · EPP {', '.join(pstate['epp']) or '不支持'}")
+    else:
+        print(f"Intel Pstate：不可用（{pstate.get('reason') or '未启用'}）")
     fan = data["fan"]
     print(f"风扇模式：{fan['mode'] or '未知'}  偏置（上次设置）：{fan['offset_percent'] if fan['offset_percent'] is not None else '未知'}")
     for item in fan["fans"]:
@@ -242,6 +288,12 @@ def main(argv=None, compatibility=None):
                 print(json.dumps({"dry_run": True, "op": op, "args": args}, ensure_ascii=False, indent=2))
                 return 0
             result = client.request(op, **args)
+        if a.command == "pstate" and a.action == "preview":
+            if a.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                display_preview(result)
+            return 0
         if a.command == "fan" and a.fan_command == "curve" and a.curve_command == "save":
             # File IO occurs in the unprivileged client, never in the service.
             with Path(a.file).open("x") as stream:

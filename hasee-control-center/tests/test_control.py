@@ -127,8 +127,8 @@ class FirmwareTests(unittest.TestCase):
                 self.core.restore()
         self.assertEqual(context.exception.code, "unsupported")
 
-    def test_no_os_setting_survives_restore_without_epp(self):
-        with patch.object(self.core, "_apply_epp") as apply:
+    def test_no_os_setting_survives_restore_without_pstate(self):
+        with patch.object(self.core, "_apply_pstate_preset") as apply:
             self.core.handle("perf.set", {"mode": "quiet", "no_os": True})
             self.core.restore()
             apply.assert_not_called()
@@ -222,6 +222,84 @@ class IPCTests(unittest.TestCase):
         identity = process_identity(os.getpid(), os.getuid())
         self.assertTrue(identity.startswith(str(os.getpid()) + ","))
         self.assertTrue(identity.endswith("," + str(os.getuid())))
+
+
+class PstateTests(unittest.TestCase):
+    def setUp(self):
+        self.transport = DemoTransport()
+        self.core = ControlCore(self.transport)
+
+    def test_status_reports_pstate_and_presets(self):
+        pstate = self.core.status()["pstate"]
+        self.assertTrue(pstate["available"])
+        self.assertEqual(pstate["max_perf_pct"], 100)
+        self.assertEqual(pstate["min_perf_pct"], 10)
+        self.assertEqual(pstate["presets"]["performance"]["max_perf_pct"], 100)
+        self.assertIn("performance", pstate["epp_available"])
+
+    def test_preview_clamps_extreme_values_without_writing(self):
+        preview = self.core.pstate_preview({"max_perf_pct": 1, "min_perf_pct": 200})
+        self.assertTrue(preview["available"])
+        self.assertEqual(preview["target"]["max_perf_pct"], 10)
+        self.assertEqual(preview["target"]["min_perf_pct"], 10)
+        self.assertEqual(preview["clamped"], {"max_perf_pct": 10, "min_perf_pct": 10})
+        self.assertEqual(self.transport.pstate["max_perf_pct"], 100)
+
+    def test_set_clamps_and_persists_custom_profile(self):
+        with tempfile.TemporaryDirectory() as folder:
+            store = StateStore(Path(folder) / "state.json")
+            core = ControlCore(self.transport, store)
+            status = core.handle("pstate.set", {"max_perf_pct": 70, "min_perf_pct": 90,
+                                                "no_turbo": True, "epp": "power"})
+            self.assertEqual(status["pstate"]["max_perf_pct"], 70)
+            self.assertEqual(status["pstate"]["min_perf_pct"], 70)
+            self.assertTrue(status["pstate"]["no_turbo"])
+            self.assertEqual(store.data["pstate_custom"]["max_perf_pct"], 70)
+            self.assertEqual(store.data["pstate_custom"]["min_perf_pct"], 70)
+            self.assertEqual(store.data["pstate_custom"]["epp"], "power")
+
+    def test_perf_switch_overwrites_pstate_and_clears_custom(self):
+        self.core.handle("pstate.set", {"max_perf_pct": 70, "epp": "power"})
+        self.assertIsNotNone(self.core.store.data["pstate_custom"])
+        status = self.core.handle("perf.set", {"mode": "performance"})
+        self.assertEqual(status["pstate"]["max_perf_pct"], 100)
+        self.assertEqual(status["pstate"]["min_perf_pct"], 20)
+        self.assertFalse(status["pstate"]["no_turbo"])
+        self.assertIn("performance", status["pstate"]["epp"])
+        self.assertIsNone(self.core.store.data["pstate_custom"])
+
+    def test_restore_applies_preset_then_custom_pstate(self):
+        self.core.handle("perf.set", {"mode": "quiet"})
+        self.core.handle("pstate.set", {"max_perf_pct": 55, "min_perf_pct": 15})
+        self.transport.pstate.update({"max_perf_pct": 100, "min_perf_pct": 10, "no_turbo": False})
+        self.core.restore()
+        self.assertEqual(self.transport.pstate["max_perf_pct"], 55)
+        self.assertEqual(self.transport.pstate["min_perf_pct"], 15)
+
+    def test_kernel_floor_is_reported_as_effective_clamp(self):
+        current = {"available": True, "no_turbo": True, "max_perf_pct": 100,
+                   "min_perf_pct": 17, "turbo_pct": 48, "status": "active",
+                   "driver": "intel_pstate", "epp_available": ["power"]}
+        accepted = {"available": True, "no_turbo": False, "max_perf_pct": 70,
+                    "min_perf_pct": 17, "turbo_pct": 48, "status": "active",
+                    "driver": "intel_pstate", "epp_available": ["power"]}
+        self.transport.demo = False
+        with patch.object(self.core, "_pstate_current", side_effect=[current, accepted, accepted]), \
+             patch.object(self.core, "_write_epp", return_value=0), \
+             patch.object(self.core, "_epp_status", return_value=["power"]), \
+             patch("pathlib.Path.write_text"):
+            status = self.core.handle("pstate.set", {"max_perf_pct": 70, "min_perf_pct": 15,
+                                                     "no_turbo": False})
+        self.assertEqual(status["pstate"]["min_perf_pct"], 17)
+        self.assertIn("min_perf_pct 15→17", status["warnings"][-1])
+        self.assertEqual(self.core.store.data["pstate_custom"]["min_perf_pct"], 17)
+
+    def test_pstate_schema_rejects_bad_values(self):
+        for args in ({"max_perf_pct": 101}, {"min_perf_pct": -1},
+                     {"no_turbo": "yes"}, {"epp": "bogus"}, {}):
+            with self.subTest(args=args), self.assertRaises(ControlError):
+                validate("pstate.set", args)
+        self.assertEqual(self.transport.pstate["max_perf_pct"], 100)
 
 
 class DaemonLifecycleTests(unittest.TestCase):

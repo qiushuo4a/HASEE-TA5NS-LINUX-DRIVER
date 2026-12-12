@@ -75,6 +75,13 @@ class DemoTransport:
         self.conf[15] = 6
         self.conf[16:32] = bytes([40, 89, 60, 122, 80, 224, 100, 255, 40, 89, 60, 128, 80, 255, 95, 255])
         self.calls = []
+        self.pstate = {
+            "no_turbo": False, "max_perf_pct": 100, "min_perf_pct": 10,
+            "turbo_pct": 48, "status": "active", "driver": "intel_pstate",
+            "epp_available": ["performance", "balance_performance",
+                               "balance_power", "power"],
+            "epp": ["balance_performance"],
+        }
 
     def call(self, fn, value=0, extra=b""):
         self.calls.append((fn, value, bytes(extra)))

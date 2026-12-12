@@ -63,7 +63,7 @@ def main():
     def schedule(callback, delay=300):
         def run():
             try:
-                if windows[0]._busy:
+                if windows[0]._busy or windows[0]._poll_inflight:
                     return GLib.SOURCE_CONTINUE
                 callback()
             except Exception as exc:
@@ -79,13 +79,21 @@ def main():
         window.performance_buttons["performance"].set_active(True)
         window.offset_scale.set_value(42)
         window.color_entry.set_text("#AABBCC")
+        assert window.color_button is not None, "GTK4 color picker is unavailable"
+        window.color_button.set_rgba(window.color_button.get_rgba())  # exercise notify path
         window.restore_switch.set_active(True)
         assert all(op == "status" for op, _ in client.calls), "Editing wrote to the backend"
         window._render_status(client.backend.request("status"))
         assert window.color_entry.get_text() == "#AABBCC", "Refresh lost pending color"
         assert window.offset_scale.get_value() == 42, "Refresh lost pending offset"
         assert window.performance_buttons["performance"].get_active(), "Refresh lost pending mode"
+        assert not window.spinner.get_visible(), "Idle spinner must be hidden"
+        # Simulate a status poll in flight; Apply must still react on the first click.
+        window._poll_inflight = True
         window._apply()
+        assert window._busy, "Apply was swallowed by an in-flight poll"
+        assert window.spinner.get_visible(), "Action spinner should be visible while applying"
+        window._poll_inflight = False
         schedule(applied_and_all_controls)
 
     def applied_and_all_controls():
@@ -109,6 +117,24 @@ def main():
             validate_generated()
         for value in (0, 100):
             window.offset_scale.set_value(value)
+            validate_generated()
+        assert window._pstate_available, "Demo status should expose Pstate"
+        window.pstate_max.set_value(75)
+        window.pstate_min.set_value(15)
+        window.pstate_turbo.set_active(True)
+        window.pstate_epp.set_selected(2)
+        validate_generated()
+        for maximum in (10, 100):
+            window.pstate_max.set_value(maximum)
+            validate_generated()
+        for minimum in (5, 100):
+            window.pstate_min.set_value(minimum)
+            validate_generated()
+        for index in range(len(window._pstate_names)):
+            window.pstate_epp.set_selected(index)
+            validate_generated()
+        for enabled in (False, True):
+            window.pstate_turbo.set_active(enabled)
             validate_generated()
         for index, (mode, _) in enumerate(LED_MODES):
             window.led_mode.set_selected(index)
@@ -169,6 +195,7 @@ def main():
             window._dirty.clear()
             window._render_status(client.backend.request("status"))
             window._update_actions()
+            window.stack.set_visible_child_name("led")
             window.feedback_revealer.set_reveal_child(False)
             for widget in descendants(window):
                 if isinstance(widget, Gtk.Expander):
@@ -179,7 +206,7 @@ def main():
 
     def scroll_for_preview():
         window = windows[0]
-        adjustment = window.scroller.get_vadjustment()
+        adjustment = window.led_scroller.get_vadjustment()
         adjustment.set_value(adjustment.get_upper() - adjustment.get_page_size())
         # Re-map once so suspended Wayland windows receive a fresh complete frame.
         window.set_visible(False)

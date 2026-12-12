@@ -15,8 +15,23 @@ from .protocol import ControlError, FAN_MODES, FAN_RAW, PERF_MODES, ZONES, valid
 LOG = logging.getLogger(__name__)
 LED_WORDS = {"random": 0x70000000, "dance": 0x80000000, "tempo": 0x90000000,
              "flash": 0xA0000000, "wave": 0xB0000000, "cycle": 0x33000000, "breath": 0x1002A000}
+
+# Intel Pstate safety envelope.  The service always clamps user input into
+# these absolute bounds and additionally enforces min_perf_pct <= max_perf_pct.
+PSTATE_MIN = 5
+PSTATE_MAX_MIN = 100
+PSTATE_MAX_MIN_PCT = 10
+PSTATE_EPP_ORDER = ("performance", "balance_performance", "balance_power", "power", "default")
+PSTATE_PRESETS = {
+    # mode: (no_turbo, min_perf_pct, max_perf_pct, epp)
+    "quiet": (True, 5, 40, "power"),
+    "powersave": (True, 8, 60, "power"),
+    "entertainment": (False, 10, 90, "balance_performance"),
+    "performance": (False, 20, 100, "performance"),
+}
 DEFAULT_STATE = {"schema": 1, "restore_enabled": False, "performance": None, "performance_no_os": False,
-                 "fan_mode": None, "fan_offset": None, "led": {}}
+                 "fan_mode": None, "fan_offset": None, "led": {}, "pstate_custom": None}
+
 
 
 class StateStore:
@@ -60,6 +75,11 @@ class StateStore:
             raise ValueError("无效的灯光分区")
         for zone, rgb in zones.items():
             validate("led.zone", {"zone": zone, "color": rgb})
+        custom = self.data.get("pstate_custom")
+        if custom is not None:
+            if not isinstance(custom, dict) or custom.keys() - {"no_turbo", "max_perf_pct", "min_perf_pct", "epp"}:
+                raise ValueError("无效的 Pstate 保存设置")
+            validate("pstate.set", custom)
 
     def save(self):
         if not self.path:
@@ -110,34 +130,223 @@ class ControlCore:
     def _tables(self, conf):
         return [[[conf[16 + f * 8 + p * 2], conf[17 + f * 8 + p * 2]] for p in range(4)] for f in range(3)]
 
+    def _epp_paths(self):
+        return sorted(self.sysfs.glob("policy*/energy_performance_preference"))
+
     def _epp_status(self):
         if self.transport.demo:
-            return ["demo"]
-        result = set()
-        for path in sorted(self.sysfs.glob("policy*/energy_performance_preference")):
+            return list(self.transport.pstate["epp"])
+        values = set()
+        for path in self._epp_paths():
             try:
-                result.add(path.read_text().strip())
+                values.add(path.read_text().strip())
             except OSError:
                 pass
-        return sorted(result)
+        return sorted(values)
 
-    def _apply_epp(self, mode):
+    def _write_epp(self, name):
         if self.transport.demo:
-            return
-        want = {"quiet": "power", "powersave": "power", "performance": "performance",
-                "entertainment": "balance_performance"}[mode]
-        paths = sorted(self.sysfs.glob("policy*/energy_performance_preference"))
+            self.transport.pstate["epp"] = [name]
+            return 0
+        paths = self._epp_paths()
         if not paths:
-            self.warnings.append("本机未提供 CPU EPP；已设置固件性能模式")
+            self.warnings.append("系统没有可写的 EPP 策略")
+            return 0
+        applied = 0
         for path in paths:
+            available = path.with_name("energy_performance_available_preferences")
             try:
-                available = path.with_name("energy_performance_available_preferences")
-                if available.exists() and want not in available.read_text().split():
-                    self.warnings.append(f"{path.parent.name} 不支持 EPP {want}；固件模式已设置")
-                    continue
-                path.write_text(want + "\n")
+                available_values = available.read_text().split() if available.exists() else [name]
+            except OSError:
+                available_values = [name]
+            if name not in available_values:
+                self.warnings.append(f"{path.parent.name} 不支持 EPP {name}")
+                continue
+            try:
+                path.write_text(name + "\n")
+                applied += 1
             except OSError as exc:
-                self.warnings.append(f"固件已设置，但 {path.parent.name} EPP 写入失败：{exc.strerror}")
+                self.warnings.append(f"{path.parent.name} EPP 写入失败：{exc.strerror}")
+        if applied and applied < len(paths):
+            self.warnings.append(f"EPP 仅写入 {applied}/{len(paths)} 个 CPU 策略")
+        return applied
+
+    @staticmethod
+    def _read_int(path):
+        try:
+            return int(Path(path).read_text().strip())
+        except (OSError, ValueError):
+            return None
+
+    def _pstate_current(self):
+        if self.transport.demo:
+            demo = self.transport.pstate
+            return {key: copy.deepcopy(demo[key]) for key in (
+                "no_turbo", "max_perf_pct", "min_perf_pct", "turbo_pct",
+                "status", "driver", "epp_available")} | {"available": True}
+        root = Path("/sys/devices/system/cpu/intel_pstate")
+        if not root.is_dir():
+            return {"available": False, "reason": "未找到 intel_pstate；系统可能使用 AMD pstate 或被动调频"}
+        no_turbo = self._read_int(root / "no_turbo")
+        max_pct = self._read_int(root / "max_perf_pct")
+        min_pct = self._read_int(root / "min_perf_pct")
+        if None in (no_turbo, max_pct, min_pct):
+            return {"available": False, "reason": "intel_pstate 控制文件不可读"}
+        driver = "intel_pstate"
+        try:
+            driver = (self.sysfs / "policy0" / "scaling_driver").read_text().strip()
+        except OSError:
+            pass
+        epp_available = []
+        try:
+            epp_available = (self.sysfs / "policy0" /
+                             "energy_performance_available_preferences").read_text().split()
+        except OSError:
+            pass
+        return {"available": True, "no_turbo": bool(no_turbo),
+                "max_perf_pct": max_pct, "min_perf_pct": min_pct,
+                "turbo_pct": self._read_int(root / "turbo_pct"),
+                "status": (root / "status").read_text().strip()
+                if (root / "status").exists() else "unknown",
+                "driver": driver, "epp_available": epp_available}
+
+    @staticmethod
+    def _order_epp(values):
+        unique = list(dict.fromkeys(values))
+        return sorted(unique, key=lambda item: (
+            PSTATE_EPP_ORDER.index(item) if item in PSTATE_EPP_ORDER else len(PSTATE_EPP_ORDER), item))
+
+    def pstate_status(self):
+        current = self._pstate_current()
+        result = {
+            "available": bool(current.get("available")),
+            "reason": current.get("reason"),
+            "driver": current.get("driver", "intel_pstate"),
+            "status": current.get("status", "unknown"),
+            "no_turbo": current.get("no_turbo"),
+            "max_perf_pct": current.get("max_perf_pct"),
+            "min_perf_pct": current.get("min_perf_pct"),
+            "turbo_pct": current.get("turbo_pct"),
+            "epp": self._epp_status(),
+            "epp_available": self._order_epp(current.get("epp_available", [])),
+            "safety": {"min_perf_pct": [PSTATE_MIN, PSTATE_MAX_MIN],
+                       "max_perf_pct": [PSTATE_MAX_MIN_PCT, 100]},
+            "presets": {mode: {"no_turbo": preset[0], "min_perf_pct": preset[1],
+                                "max_perf_pct": preset[2], "epp": preset[3]}
+                        for mode, preset in PSTATE_PRESETS.items()},
+            "custom": copy.deepcopy(self.store.data.get("pstate_custom")),
+        }
+        return result
+
+    def _clamp_pstate(self, args, current):
+        if not current.get("available"):
+            raise ControlError(current.get("reason") or "Intel Pstate 不可用", "unsupported")
+        requested_max = args.get("max_perf_pct", current["max_perf_pct"])
+        max_pct = max(PSTATE_MAX_MIN_PCT, min(100, int(requested_max)))
+        requested_min = args.get("min_perf_pct", current["min_perf_pct"])
+        min_pct = max(PSTATE_MIN, min(max_pct, int(requested_min)))
+        no_turbo = bool(args.get("no_turbo", current["no_turbo"]))
+        epp = args.get("epp")
+        if epp is not None and epp not in current.get("epp_available", []):
+            raise ControlError(f"EPP {epp} 在当前系统不可用", "unsupported")
+        clamped = {}
+        if "max_perf_pct" in args and max_pct != args["max_perf_pct"]:
+            clamped["max_perf_pct"] = max_pct
+        if min_pct != args.get("min_perf_pct", current["min_perf_pct"]):
+            clamped["min_perf_pct"] = min_pct
+        return {"no_turbo": no_turbo, "max_perf_pct": max_pct,
+                "min_perf_pct": min_pct, "epp": epp}, clamped
+
+    def pstate_preview(self, args):
+        current = self._pstate_current()
+        if not current.get("available"):
+            return {"available": False, "reason": current.get("reason"),
+                    "current": None, "target": None, "clamped": {}}
+        target, clamped = self._clamp_pstate(args, current)
+        visible = {key: current[key] for key in (
+            "no_turbo", "max_perf_pct", "min_perf_pct", "turbo_pct", "status", "driver")}
+        return {"available": True, "current": visible, "target": target,
+                "clamped": clamped, "safety": self.pstate_status()["safety"]}
+
+    def _pstate_write(self, target, current=None):
+        if self.transport.demo:
+            demo = self.transport.pstate
+            demo.update({"no_turbo": target["no_turbo"],
+                         "max_perf_pct": target["max_perf_pct"],
+                         "min_perf_pct": target["min_perf_pct"]})
+            if target.get("epp"):
+                demo["epp"] = [target["epp"]]
+            return dict(target)
+        root = Path("/sys/devices/system/cpu/intel_pstate")
+        current = current or self._pstate_current()
+        if not current.get("available"):
+            raise ControlError(current.get("reason") or "Intel Pstate 不可用", "unsupported")
+
+        def write(name, value):
+            try:
+                (root / name).write_text(f"{value}\n")
+            except OSError as exc:
+                raise ControlError(f"Pstate {name} 写入失败：{exc.strerror}", "hardware") from exc
+
+        if target["no_turbo"] != current["no_turbo"]:
+            write("no_turbo", 1 if target["no_turbo"] else 0)
+        want_min, want_max = target["min_perf_pct"], target["max_perf_pct"]
+        cur_min, cur_max = current["min_perf_pct"], current["max_perf_pct"]
+        # intel_pstate rejects max < min, so lower min first when shrinking the
+        # ceiling, and raise max first when lifting the floor.
+        if want_min > cur_max:
+            write("max_perf_pct", want_max)
+            write("min_perf_pct", want_min)
+        elif want_max < cur_min:
+            write("min_perf_pct", want_min)
+            write("max_perf_pct", want_max)
+        else:
+            write("min_perf_pct", want_min)
+            write("max_perf_pct", want_max)
+        if target.get("epp"):
+            self._write_epp(target["epp"])
+        after = self._pstate_current()
+        effective = dict(target)
+        if after.get("available"):
+            # The kernel may enforce a platform floor (this CNH5S reports 17%
+            # even when 5–15% is written).  Treat that as an effective clamp,
+            # not a failed write; surface it as a warning and persist what the
+            # hardware actually accepted.
+            changes = []
+            for key in ("no_turbo", "max_perf_pct", "min_perf_pct"):
+                value = after.get(key)
+                if value is None:
+                    continue
+                effective[key] = value
+                if value != target[key]:
+                    changes.append(f"{key} {target[key]}→{value}")
+            if changes:
+                self.warnings.append("内核/固件进一步调整了 Pstate：" + "，".join(changes))
+            epp_values = self._epp_status()
+            if target.get("epp"):
+                if epp_values and (len(epp_values) != 1 or epp_values[0] != target["epp"]):
+                    self.warnings.append(f"EPP 读回为 {'/'.join(epp_values)}（请求 {target['epp']}）")
+                effective["epp"] = epp_values[0] if len(epp_values) == 1 else target["epp"]
+        return effective
+
+    def _apply_pstate_preset(self, mode):
+        preset = PSTATE_PRESETS.get(mode)
+        if preset is None:
+            return
+        no_turbo, min_pct, max_pct, epp = preset
+        target = {"no_turbo": no_turbo, "min_perf_pct": min_pct,
+                  "max_perf_pct": max_pct, "epp": epp}
+        try:
+            current = self._pstate_current()
+            if not current.get("available"):
+                return
+            if epp not in current.get("epp_available", []):
+                target["epp"] = None
+                self.warnings.append(f"当前系统不支持 EPP {epp}；仅覆写 Pstate 百分比")
+            self._pstate_write(target, current)
+        except ControlError as exc:
+            self.warnings.append(f"性能模式已设置，但 Pstate 预设未完全应用：{exc}")
+
 
     def status(self):
         saved_led = self.store.data["led"]
@@ -158,7 +367,8 @@ class ControlCore:
                           "offset_percent": self.store.data["fan_offset"],
                           "offset_source": "last_applied" if self.store.data["fan_offset"] is not None else "unknown",
                           "applied_this_session": self.applied_offset},
-                  "led": led, "restore_enabled": self.store.data["restore_enabled"], "warnings": warnings}
+                  "led": led, "restore_enabled": self.store.data["restore_enabled"],
+                  "pstate": self.pstate_status(), "warnings": warnings}
         try:
             conf = self.transport.package(13, 40)
             tele = self.transport.package(12, 25)
@@ -251,13 +461,12 @@ class ControlCore:
             raise ControlError("曲线已发送但读回不一致；请检查原始备份", "verification")
         self.warnings.append("已写入曲线，未切换 custom；CNH5S 上该模式已知会持续升速，auto 不使用此表")
 
-    def _set_performance(self, mode, no_os=False):
+    def _set_performance(self, mode):
+        """Set the firmware mode only; Pstate is applied separately."""
         self._scmd(25, PERF_MODES[mode])
         actual = self._ec_read(0xD8)
         if actual != [2, 3, 1, 0][PERF_MODES[mode]]:
             raise ControlError("固件性能模式读回不一致，未记录为成功", "verification")
-        if not no_os:
-            self._apply_epp(mode)
 
     def _set_fan_mode(self, mode):
         self._scmd(1, FAN_MODES[mode])
@@ -269,7 +478,14 @@ class ControlCore:
     def restore(self):
         state = copy.deepcopy(self.store.data)
         if state["performance"]:
-            self._set_performance(state["performance"], state["performance_no_os"])
+            self._set_performance(state["performance"])
+            if not state["performance_no_os"]:
+                self._apply_pstate_preset(state["performance"])
+                if state.get("pstate_custom"):
+                    try:
+                        self._pstate_write(state["pstate_custom"])
+                    except ControlError as exc:
+                        self.warnings.append(f"自定义 Pstate 恢复失败：{exc}")
         if state["fan_mode"]:
             self._set_fan_mode(state["fan_mode"])
         if state["fan_offset"] is not None:
@@ -302,11 +518,32 @@ class ControlCore:
         if op == "settings.restore":
             self.store.data["restore_enabled"] = args["enabled"]
         elif op == "perf.set":
-            self._set_performance(args["mode"], args.get("no_os", False))
+            self._set_performance(args["mode"])
             self.store.data["performance"] = args["mode"]
             self.store.data["performance_no_os"] = args.get("no_os", False)
             # Firmware changes fan mode as part of the profile transition.
             self.store.data["fan_mode"] = None
+            if not args.get("no_os", False):
+                # The mode owns the Pstate profile: overwrite any manual tuning.
+                self._apply_pstate_preset(args["mode"])
+                self.store.data["pstate_custom"] = None
+        elif op == "pstate.set":
+            current = self._pstate_current()
+            target, clamped = self._clamp_pstate(args, current)
+            effective = self._pstate_write(target, current)
+            stored = dict(effective)
+            if stored.get("epp") is None:
+                epp_values = self._epp_status()
+                if len(epp_values) == 1:
+                    stored["epp"] = epp_values[0]
+                else:
+                    stored.pop("epp", None)
+            self.store.data["pstate_custom"] = stored
+            if clamped:
+                detail = "，".join(f"{key}={value}" for key, value in clamped.items())
+                self.warnings.append(f"Pstate 已按安全范围钳位：{detail}")
+        elif op == "pstate.preview":
+            return self.pstate_preview(args)
         elif op == "fan.mode":
             self._set_fan_mode(args["mode"])
             self.store.data["fan_mode"] = args["mode"] if args["mode"] not in {"custom", "maxq"} else None

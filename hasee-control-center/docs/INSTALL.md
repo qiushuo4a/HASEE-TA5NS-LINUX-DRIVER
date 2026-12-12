@@ -6,7 +6,7 @@
 
 ```sh
 sudo apt install linux-headers-amd64
-sudo apt install ./clevo-kbd-dkms_2.0.0_all.deb ./hasee-control-center_2.0.0_all.deb
+sudo apt install ./clevo-kbd-dkms_2.0.0_all.deb ./hasee-control-center_2.0.1_all.deb
 ```
 
 应用包和内核源码包均为 `Architecture: all`：用户态是 Python，内核模块在安装目标机通过 DKMS 构建，因此没有夹带绑定开发机内核的预编译 `.ko`。实际协议针对本仓库逆向出的 Clevo/Insyde 机器，不表示任意架构或任意笔记本均受支持。
@@ -44,6 +44,18 @@ sudo service hasee-control restart
 
 安装器会按目标 init 系统启用服务。服务在没有 ACPI 节点时也会运行，允许普通用户得到硬件诊断，而不是因模块加载失败反复崩溃。
 
+## Intel Pstate
+
+性能页可查看并修改 `max_perf_pct`、`min_perf_pct`、`no_turbo` 与 EPP。界面和服务端都会钳位：
+
+- `max_perf_pct`：10–100；
+- `min_perf_pct`：5–max；
+- 写入时按内核要求调整顺序，写回后读回。
+
+某些 CPU 会由内核强制更高的下限（本机 CNH5S 实测为 17%）。此时请求仍视为成功，状态中会显示“内核/固件进一步调整了 Pstate”的提示，并保存实际生效值。其他电源管理程序也可能随后覆盖；刷新状态会显示真实读数。
+
+切换性能模式会用预设覆写 Pstate。只想改固件时使用 `hasee-control perf <模式> --no-os`。SSH 用户如需 GUI/CLI 写入，仍需按“授权规则”显式加入 `hasee-control` 组；Pstate 预览属于只读操作。
+
 ## 授权规则
 
 策略文件允许本机 active 桌面会话直接控制，并拒绝 inactive/非本机会话默认写控制。读取有限的温度/状态和已保存设置信息不需要该授权。Linux Unix socket 的 `SO_PEERCRED` 提供客户端 UID/GID/PID，用户不能通过 JSON 指定身份；polkit 校验使用 PID、进程启动时间和 UID 三元组。
@@ -68,7 +80,7 @@ modinfo clevo_kbd
 ls -l /dev/clevo_kbd
 ```
 
-正确状态应显示 `clevo-kbd/2.0.0` 已为运行内核安装，且设备为 `root:root 0600`。不要通过 `chmod 666 /dev/clevo_kbd`、添加 uaccess 原始 ACPI 权限或 setuid 解决 GUI 权限，统一服务已提供普通用户接口。
+正确状态应显示 `clevo-kbd/2.0.0` 已为运行内核安装，应用版本为 `2.0.1`，且设备为 `root:root 0600`。不要通过 `chmod 666 /dev/clevo_kbd`、添加 uaccess 原始 ACPI 权限或 setuid 解决 GUI 权限，统一服务已提供普通用户接口。
 
 模块只在 `_SB.DCHU` 存在时注册设备。VMware 不提供该方法，`modprobe clevo_kbd` 返回 `No such device` 属于预期。DKMS 构建成功与硬件加载成功是两项不同结果。
 

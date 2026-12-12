@@ -29,6 +29,8 @@ ReadWritePaths=/run/hasee-control /var/lib/hasee-control
 # systemd does not expand globs here. This is the narrow common parent of
 # policy*/energy_performance_preference; the broker validates each file.
 ReadWritePaths=-/sys/devices/system/cpu/cpufreq
+# Intel Pstate safety envelope and performance presets are written here.
+ReadWritePaths=-/sys/devices/system/cpu/intel_pstate
 RestrictAddressFamilies=AF_UNIX
 RestrictNamespaces=yes
 RestrictRealtime=yes

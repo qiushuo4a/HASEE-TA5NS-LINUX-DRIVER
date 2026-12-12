@@ -25,7 +25,8 @@ Python 标准库实现结构校验、Unix IPC、状态文件、策略检查和 i
 
 - `protocol.py`：公共操作名、必需/允许字段、严格布尔/整数范围、RGB/模式/曲线校验。客户端和服务都验证；客户端验证不代替服务检查。
 - `transport.py`：保持旧 532 字节 ioctl 结构，真实驱动和明确 opt-in 的内存演示实现。
-- `core.py`：协议编码、固件读回、CPU EPP、设置原子保存和按顺序恢复。不接受客户端文件路径。
+- `core.py`：协议编码、固件读回、CPU EPP/Pstate、设置原子保存和按顺序恢复。不接受客户端文件路径。
+  Pstate 用户输入在服务端钳位，写入顺序避免 intel_pstate 拒绝 max < min；内核强制下限作为“有效钳位”记录，不当作失败。
 - `daemon.py`：socket、有界消息/并发、真实对端身份、polkit、串行硬件操作和进程锁。
 - `client.py`：普通用户 IPC；响应中断时不重发操作，明确报告结果未知。
 - `cli.py`：统一/兼容命令、JSON 输出、仅在用户进程中读写曲线备份。
@@ -41,7 +42,7 @@ Python 标准库实现结构校验、Unix IPC、状态文件、策略检查和 i
 
 成功：`{"ok":true,"data":{...}}`；失败：`{"ok":false,"error":{"code":"permission","message":"..."}}`。一条连接只接受一个请求；不允许客户端指定 UID 或服务器文件路径。客户端默认超时 15 秒，每次连接不重试，服务最多同时处理 16 个客户端连接并串行执行核心操作。
 
-公共操作：`status`、`perf.set`、`fan.mode`、`fan.offset`、`led.set`、`led.zone`、`fan.curve.export/import/set`、`fan.reset`、`fan.dust.run/status`、`settings.restore`、`restore`、`dump`。`raw` 仅 root 对端可调用，普通用户即使拥有控制组也不能使用。
+公共操作：`status`、`perf.set`、`pstate.preview`、`pstate.set`、`fan.mode`、`fan.offset`、`led.set`、`led.zone`、`fan.curve.export/import/set`、`fan.reset`、`fan.dust.run/status`、`settings.restore`、`restore`、`dump`。`pstate.preview` 是只读预览；`pstate.set` 与其他写入一样需要本机活动会话或显式组授权。`raw` 仅 root 对端可调用，普通用户即使拥有控制组也不能使用。
 
 状态读包含当前固件模式、遥测和上次应用记录。`led.hardware_readback=false`，LED 颜色/亮度绝不包装成固件实时读回。`fan.offset_source=last_applied` 同样表示记录，`applied_this_session` 可供调用者区别服务本次启动是否已下发。
 
@@ -60,7 +61,7 @@ Python 标准库实现结构校验、Unix IPC、状态文件、策略检查和 i
 
 ## 设置与恢复
 
-状态为服务拥有的 `/var/lib/hasee-control/state.json`，schema1。临时文件在同目录以0600创建，写入并 fsync 后 `os.replace`，再同步目录。服务启动先校验内容；格式损坏、不支持的值、不稳定的 custom/maxq 模式会导致放弃自动恢复并给出诊断。
+状态为服务拥有的 `/var/lib/hasee-control/state.json`，schema1。新增 `pstate_custom` 保存手动 Pstate 配置；性能模式切换会清除它，恢复时先套用模式预设再套用手动配置（如果存在）。临时文件在同目录以0600创建，写入并 fsync 后 `os.replace`，再同步目录。服务启动先校验内容；格式损坏、不支持的值、不稳定的 custom/maxq 模式会导致放弃自动恢复并给出诊断。
 
 `restore_enabled` 默认 false。显式启用后，重启服务或开机会恢复成功保存的性能、风扇模式、正向偏置、灯光。性能的 `--no-os` 选择也保留，避免恢复时意外覆盖 EPP。固件性能切换会修改风扇策略，因此必须先设置性能。高级 custom/maxq 尝试不会进入持久恢复配置。
 
@@ -77,7 +78,7 @@ python3 packaging/build_deb.py
 
 无头 GTK 测试可在 Debian 上使用 `xvfb-run -a env GSK_RENDERER=cairo ...`。系统 `python3-gi`、`gir1.2-gtk-4.0` 是运行依赖；不要在普通 venv 中盲目 pip 安装 PyGObject 来代替发行版 GI 库。项目 venv 通过 `--system-site-packages` 复用它们。
 
-构建器只装配文件和调用 `dpkg-deb`，不需要root，不在构建过程中加载模块或安装系统服务。DKMS 的编译及安装属于目标机安装阶段。维护脚本的服务启动支持 systemd 与 SysV；SysV 通过单独 helper 校验 PID、命令行与进程锁，避免陈旧 pidfile 误杀其他 Python 进程。
+构建器只装配文件和调用 `dpkg-deb`，不需要root，不在构建过程中加载模块或安装系统服务。DKMS 的编译及安装属于目标机安装阶段。维护脚本的服务启动支持 systemd 与 SysV；SysV 通过单独 helper 校验 PID、命令行与进程锁，避免陈旧 pidfile 误杀其他 Python 进程。systemd 单元在 `ProtectKernelTunables=yes` 下额外放行 `/sys/devices/system/cpu/intel_pstate`。安装脚本会清理旧版本的 `__pycache__` 并刷新源码 mtime，避免时间戳与文件大小相同的旧 pyc 在升级后被误用。
 
 ## 验证边界
 

@@ -7,7 +7,8 @@ FAN_MODES = {"auto": 0, "max": 1, "normal": 2, "maxq": 5, "custom": 6, "turbo": 
 FAN_RAW = {2: "auto", 16: "max", 8: "normal", 1: "maxq", 4: "custom", 64: "turbo", 128: "silent"}
 LED_MODES = {"custom", "all", "breath", "random", "wave", "cycle", "dance", "tempo", "flash"}
 ZONES = {"left": 0, "mid": 1, "right": 2, "bar": 3, "logo": 6}
-READ_OPS = {"status", "fan.curve.export", "fan.dust.status", "dump"}
+EPP_CHOICES = {"default", "performance", "balance_performance", "balance_power", "power"}
+READ_OPS = {"status", "fan.curve.export", "fan.dust.status", "dump", "pstate.preview"}
 
 
 class ControlError(Exception):
@@ -55,6 +56,8 @@ def validate(op, args):
         "fan.reset": ({"expert"}, set()), "fan.dust.run": (set(), set()),
         "fan.dust.status": (set(), set()), "settings.restore": ({"enabled"}, set()),
         "restore": (set(), set()), "dump": (set(), set()),
+        "pstate.set": (set(), {"no_turbo", "max_perf_pct", "min_perf_pct", "epp"}),
+        "pstate.preview": (set(), {"no_turbo", "max_perf_pct", "min_perf_pct", "epp"}),
         "raw": ({"fn", "value"}, {"extra"}),
     }
     if op not in schemas:
@@ -123,6 +126,16 @@ def validate(op, args):
             raise ControlError("恢复出厂曲线需要显式 --expert", "unsupported")
     elif op == "settings.restore":
         boolean(a["enabled"], "enabled")
+    elif op in {"pstate.set", "pstate.preview"}:
+        if op == "pstate.set" and not a:
+            raise ControlError("至少需要一个 Pstate 设置", "invalid")
+        if "no_turbo" in a:
+            boolean(a["no_turbo"], "no_turbo")
+        for name in ("max_perf_pct", "min_perf_pct"):
+            if name in a:
+                integer(a[name], 0, 100, "Pstate 百分比")
+        if "epp" in a:
+            choice(a["epp"], EPP_CHOICES, "EPP")
     elif op == "raw":
         integer(a["fn"], 0, 0xFFFFFFFF, "函数编号")
         integer(a["value"], 0, 0xFFFFFFFF, "命令字")

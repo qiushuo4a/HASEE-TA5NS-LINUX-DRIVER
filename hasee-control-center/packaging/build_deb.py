@@ -22,7 +22,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "2.0.0"
+VERSION = "2.0.1"
+DRIVER_VERSION = "2.0.0"
 APP = "hasee-control-center"
 DRIVER = "clevo-kbd-dkms"
 EPOCH = int(os.environ.get("SOURCE_DATE_EPOCH", datetime(2026, 12, 8, tzinfo=timezone.utc).timestamp()))
@@ -84,8 +85,8 @@ class Package:
             os.utime(path, (EPOCH, EPOCH), follow_symlinks=False)
 
 
-def common_fields(name: str) -> dict[str, str]:
-    return {"Package": name, "Version": VERSION, "Section": "utils",
+def common_fields(name: str, version: str = VERSION) -> dict[str, str]:
+    return {"Package": name, "Version": version, "Section": "utils",
             "Priority": "optional", "Architecture": "all",
             "Maintainer": "Rea-Hasee contributors <maintainers@example.invalid>"}
 
@@ -119,7 +120,7 @@ def application(stage: Path) -> Package:
         package.copy(f"packaging/app/{script}", f"DEBIAN/{script}", 0o755)
     fields = common_fields(APP)
     fields.update({
-        "Depends": f"python3 (>= 3.11), python3-gi, python3-gi-cairo, gir1.2-gtk-4.0, polkitd, {DRIVER} (= {VERSION}), adduser, init-system-helpers (>= 1.54~)",
+        "Depends": f"python3 (>= 3.11), python3-gi, python3-gi-cairo, gir1.2-gtk-4.0, polkitd, {DRIVER} (= {DRIVER_VERSION}), adduser, init-system-helpers (>= 1.54~)",
         # The former clevo-kbd package also owned the ledctl executable.
         "Conflicts": "clevo-ctl, clevo-kbd",
         "Replaces": "clevo-ctl, clevo-kbd",
@@ -136,15 +137,15 @@ def application(stage: Path) -> Package:
 def driver(stage: Path) -> Package:
     package = Package(stage, DRIVER)
     for name in ("clevo_kbd.c", "clevo_kbd.h", "Makefile", "dkms.conf"):
-        package.copy(f"kernel/{name}", f"usr/src/clevo-kbd-{VERSION}/{name}")
-    package.copy("LICENSE", f"usr/src/clevo-kbd-{VERSION}/LICENSE")
+        package.copy(f"kernel/{name}", f"usr/src/clevo-kbd-{DRIVER_VERSION}/{name}")
+    package.copy("LICENSE", f"usr/src/clevo-kbd-{DRIVER_VERSION}/LICENSE")
     package.copy("data/99-clevo-kbd.rules", "usr/lib/udev/rules.d/99-clevo-kbd.rules")
     package.copy("data/hasee-control.modules-load.conf",
                  "etc/modules-load.d/hasee-control.conf", config=True)
     package.documentation()
     for script in ("postinst", "prerm", "postrm"):
         package.copy(f"packaging/dkms/{script}", f"DEBIAN/{script}", 0o755)
-    fields = common_fields(DRIVER)
+    fields = common_fields(DRIVER, DRIVER_VERSION)
     fields.update({
         "Section": "kernel",
         "Depends": "dkms (>= 3.0), kmod",
@@ -185,7 +186,7 @@ def validate(package: Package) -> None:
             if not (package.root / "usr/lib" / APP / required).is_file():
                 raise ValueError(f"missing application component: {required}")
     else:
-        subprocess.run(["/bin/bash", "-n", str(package.root / f"usr/src/clevo-kbd-{VERSION}/dkms.conf")],
+        subprocess.run(["/bin/bash", "-n", str(package.root / f"usr/src/clevo-kbd-{DRIVER_VERSION}/dkms.conf")],
                        check=True)
 
 
@@ -212,9 +213,10 @@ def main() -> int:
             package = constructor(staging / kind)
             validate(package)
             if args.check:
-                print(f"Validated {package.name} {VERSION} (all)")
+                print(f"Validated {package.name} {DRIVER_VERSION if package.name == DRIVER else VERSION} (all)")
                 continue
-            result = output / f"{package.name}_{VERSION}_all.deb"
+            package_version = DRIVER_VERSION if package.name == DRIVER else VERSION
+            result = output / f"{package.name}_{package_version}_all.deb"
             subprocess.run([dpkg_deb, "--root-owner-group", "-Zxz", "--build",
                             str(package.root), str(result)], check=True, env=environment)
             metadata = subprocess.check_output([dpkg_deb, "--field", str(result),

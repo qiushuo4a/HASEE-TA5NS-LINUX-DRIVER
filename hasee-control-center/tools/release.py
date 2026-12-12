@@ -6,7 +6,8 @@ from pathlib import Path
 import tarfile
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "2.0.0"
+VERSION = "2.0.1"
+DRIVER_VERSION = "2.0.0"
 EPOCH = int(os.environ.get("SOURCE_DATE_EPOCH", "1796688000"))
 
 
@@ -41,7 +42,7 @@ def main():
             info.mode = 0o755 if path.parent.name == "bin" or path.name in {"postinst", "prerm", "postrm"} else 0o644
             with path.open("rb") as stream:
                 bundle.addfile(info, stream)
-    artifacts = [out / f"clevo-kbd-dkms_{VERSION}_all.deb", out / f"hasee-control-center_{VERSION}_all.deb", archive]
+    artifacts = [out / f"clevo-kbd-dkms_{DRIVER_VERSION}_all.deb", out / f"hasee-control-center_{VERSION}_all.deb", archive]
     for path in artifacts:
         if not path.is_file():
             raise SystemExit(f"Missing package: {path}; run packaging/build_deb.py first")

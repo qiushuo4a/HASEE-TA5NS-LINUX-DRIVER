@@ -2,6 +2,16 @@
 set -eu
 case "${1:-}" in
     configure)
+        # Stale bytecode from a previous version can be considered valid when
+        # reproducible-build timestamps and file sizes happen to match.  Never
+        # import last release's code: drop only package-owned caches.
+        if [ -d /usr/lib/hasee-control-center ]; then
+            find /usr/lib/hasee-control-center -type d -name __pycache__ \
+                -prune -exec rm -rf {} + 2>/dev/null || true
+            # Also make every source newer than any surviving cache entry.
+            find /usr/lib/hasee-control-center -type f -name '*.py' \
+                -exec touch {} + 2>/dev/null || true
+        fi
         # This is authorization infrastructure, not automatic user enrollment.
         if ! getent group hasee-control >/dev/null; then
             addgroup --system hasee-control

@@ -2,6 +2,10 @@
 
 Run ``python -m hasee_control.gui --demo`` for an isolated preview.  A display
 (or Xvfb/another headless compositor) is required even for ``--smoke-test``.
+
+The UI deliberately separates *background polling* from *user actions*: a
+status refresh can never swallow a click on "Apply", and the spinner is only
+visible while an action is actually in flight.
 """
 
 from __future__ import annotations
@@ -17,14 +21,14 @@ import sys
 from typing import Any
 
 PERFORMANCE = (
-    ("quiet", "静音", "优先降低噪声"),
-    ("powersave", "节能", "优先降低功耗"),
-    ("entertainment", "娱乐", "兼顾日常使用与性能"),
-    ("performance", "性能", "优先提供性能"),
+    ("quiet", "静音", "优先降低噪声；Pstate 预设 max 40 / min 5 / 禁 Turbo"),
+    ("powersave", "节能", "优先降低功耗；Pstate 预设 max 60 / min 8 / 禁 Turbo"),
+    ("entertainment", "娱乐", "兼顾日常使用与性能；Pstate 预设 max 90 / min 10"),
+    ("performance", "性能", "优先提供性能；Pstate 预设 max 100 / min 20 / 开 Turbo"),
 )
 FAN_MODES = (("auto", "自动"), ("max", "全速"), ("normal", "常规"), ("turbo", "加速"))
 LED_MODES = (
-    ("custom", "静态 · 自定颜色"),
+    ("custom", "静态 · 自定义颜色"),
     ("breath", "呼吸"),
     ("random", "随机"),
     ("wave", "波浪"),
@@ -43,6 +47,13 @@ COLOR_PRESETS = (
     ("淡紫", "#B5A0E0"),
     ("纯白", "#FFFFFF"),
 )
+EPP_LABELS = {
+    "performance": "performance · 性能",
+    "balance_performance": "balance_performance · 平衡性能",
+    "balance_power": "balance_power · 平衡省电",
+    "power": "power · 省电",
+    "default": "default · 固件默认",
+}
 
 # Delayed, graceful failure lets --help work on a machine without PyGObject.
 _GTK_ERROR: Exception | None = None
@@ -81,6 +92,21 @@ def _parse_color(text: str) -> list[int]:
     return [int(value[i:i + 2], 16) for i in (0, 2, 4)]
 
 
+def _rgba_from_hex(text: str) -> Any:
+    red, green, blue = _parse_color(text)
+    rgba = Gdk.RGBA()
+    rgba.red, rgba.green, rgba.blue, rgba.alpha = red / 255, green / 255, blue / 255, 1.0
+    return rgba
+
+
+def _hex_from_rgba(rgba: Any) -> str:
+    return "#%02X%02X%02X" % (
+        max(0, min(255, round(rgba.red * 255))),
+        max(0, min(255, round(rgba.green * 255))),
+        max(0, min(255, round(rgba.blue * 255))),
+    )
+
+
 def _mode_label(value: Any, choices: tuple) -> str:
     return next((choice[1] for choice in choices if choice[0] == value), "未知")
 
@@ -97,14 +123,22 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         super().__init__(application=application, title="神舟控制中心")
         self.client = client
         self.options = options
-        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="hasee-gui")
+        # User actions and background status polling use separate workers so a
+        # poll in flight can never make "Apply" a silent no-op.
+        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="hasee-action")
+        self._poll_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="hasee-poll")
         self._closed = False
         self._busy = False
         self._applying = False
+        self._poll_inflight = False
         self._available = False
         self._syncing = True
+        self._syncing_pstate = False
+        self._syncing_color = False
         self._dirty: set[str] = set()
         self._last_status: dict = {}
+        self._pstate_available = False
+        self._pstate_names: list[str] = []
         self._poll_source = 0
         self._screenshot_source = 0
         self._smoke_source = 0
@@ -114,15 +148,15 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         self._screenshot_primed = False
         self._initial_request_finished = False
         self.exit_code = 0
-        self.set_default_size(880, 900)
-        self.set_size_request(620, 520)
+        self.set_default_size(920, 920)
+        self.set_size_request(640, 540)
         self.connect("close-request", self._on_close)
         self._install_style()
         self._build_ui()
         self._syncing = False
         self._update_actions()
         self._poll_source = GLib.timeout_add(2500, self._poll)
-        GLib.idle_add(self._refresh)
+        GLib.idle_add(self._poll_status)
         if options.screenshot:
             # Keep the paintable alive before the first frame so GTK can cache
             # the widget's render node for a later, read-only snapshot.
@@ -134,7 +168,9 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
     def _install_style(self) -> None:
         provider = Gtk.CssProvider()
         provider.load_from_data(b"""
-            .hasee-page { padding: 22px; }
+            .hasee-page { padding: 20px 22px 26px 22px; }
+            .hasee-status { padding: 16px 22px 0 22px; }
+            .hasee-message { margin: 10px 22px 0 22px; }
             .hasee-card {
                 border: 1px solid alpha(@theme_fg_color, 0.10);
                 border-radius: 14px;
@@ -148,6 +184,7 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
             .hasee-warning { border-radius: 10px; padding: 12px; background-color: alpha(@warning_color, 0.10); }
             .hasee-chip { border-radius: 8px; padding: 6px 10px; }
             .hasee-color { padding: 5px; min-width: 20px; min-height: 20px; }
+            .hasee-color-picker { min-width: 42px; min-height: 30px; padding: 2px; }
             .hasee-mono { font-family: monospace; }
         """)
         Gtk.StyleContext.add_provider_for_display(
@@ -161,7 +198,7 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
             label.add_css_class(css)
         if wrap:
             label.set_wrap(True)
-            label.set_max_width_chars(84)
+            label.set_max_width_chars(88)
         return label
 
     @staticmethod
@@ -186,18 +223,26 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
     def _field_row(self, title: str, widget: Any) -> Any:
         row = self._box(False, 16)
         label = self._label(title)
-        label.set_size_request(110, -1)
+        label.set_size_request(130, -1)
         row.append(label)
         row.append(widget)
         return row
 
+    # ------------------------------------------------------------------
+    # Layout
+    # ------------------------------------------------------------------
     def _build_ui(self) -> None:
         header = Gtk.HeaderBar()
         title = self._box(True, 1)
         title.append(self._label("神舟控制中心", "hasee-section-title"))
         title.append(self._label("性能 · 风扇 · 键盘灯光", "hasee-subtitle"))
         header.set_title_widget(title)
+        # The spinner used to sit permanently in the header and looked like a
+        # clickable settings icon while polling.  It is now invisible until a
+        # real user action is running.
         self.spinner = Gtk.Spinner()
+        self.spinner.set_visible(False)
+        self.spinner.set_tooltip_text("正在处理")
         header.pack_start(self.spinner)
         self.refresh_button = Gtk.Button.new_from_icon_name("view-refresh-symbolic")
         self.refresh_button.set_tooltip_text("立即刷新状态（不会覆盖未应用的更改）")
@@ -209,15 +254,11 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         header.pack_end(self.apply_button)
         self.set_titlebar(header)
 
-        self.scroller = Gtk.ScrolledWindow()
-        self.scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
-        page = self._box(True, 16)
-        page.add_css_class("hasee-page")
-        self.scroller.set_child(page)
-        self.set_child(self.scroller)
-        self.editors: list[Any] = []
+        body = self._box(True, 0)
+        self.set_child(body)
 
         status_row = self._box(False, 12)
+        status_row.add_css_class("hasee-status")
         self.status_icon = Gtk.Image.new_from_icon_name("network-transmit-receive-symbolic")
         status_row.append(self.status_icon)
         status_text = self._box(True, 3)
@@ -229,11 +270,12 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         status_row.append(status_text)
         self.updated_label = self._label("", "hasee-subtitle")
         status_row.append(self.updated_label)
-        page.append(status_row)
+        body.append(status_row)
 
         self.diagnostic_revealer = Gtk.Revealer()
         diagnostic_box = self._box(False)
         diagnostic_box.add_css_class("hasee-warning")
+        diagnostic_box.add_css_class("hasee-message")
         diagnostic_icon = Gtk.Image.new_from_icon_name("dialog-warning-symbolic")
         diagnostic_icon.set_valign(Gtk.Align.START)
         diagnostic_box.append(diagnostic_icon)
@@ -242,11 +284,12 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         self.diagnostic_label.set_hexpand(True)
         diagnostic_box.append(self.diagnostic_label)
         self.diagnostic_revealer.set_child(diagnostic_box)
-        page.append(self.diagnostic_revealer)
+        body.append(self.diagnostic_revealer)
 
         self.feedback_revealer = Gtk.Revealer()
         feedback_box = self._box(False)
         feedback_box.add_css_class("hasee-notice")
+        feedback_box.add_css_class("hasee-message")
         self.feedback_label = self._label("", wrap=True)
         self.feedback_label.set_hexpand(True)
         self.feedback_label.set_selectable(True)
@@ -258,8 +301,36 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         dismiss.connect("clicked", lambda *_: self.feedback_revealer.set_reveal_child(False))
         feedback_box.append(dismiss)
         self.feedback_revealer.set_child(feedback_box)
-        page.append(self.feedback_revealer)
+        body.append(self.feedback_revealer)
 
+        self.stack = Gtk.Stack()
+        self.stack.set_transition_type(Gtk.StackTransitionType.CROSSFADE)
+        self.stack.set_vexpand(True)
+        switcher = Gtk.StackSwitcher()
+        switcher.set_stack(self.stack)
+        switcher.set_halign(Gtk.Align.CENTER)
+        switcher.set_margin_top(10)
+        body.append(switcher)
+        body.append(self.stack)
+
+        self.editors: list[Any] = []
+        self.overview_scroller = self._add_page("overview", "概览", self._build_overview)
+        self.performance_scroller = self._add_page("performance", "性能与风扇", self._build_performance)
+        self.led_scroller = self._add_page("led", "键盘灯光", self._build_led)
+        # Compatibility alias used by the screenshot/smoke test helpers.
+        self.scroller = self.led_scroller
+
+    def _add_page(self, name: str, title: str, builder: Any) -> Any:
+        scroller = Gtk.ScrolledWindow()
+        scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        page = self._box(True, 16)
+        page.add_css_class("hasee-page")
+        scroller.set_child(page)
+        builder(page)
+        self.stack.add_titled(scroller, name, title)
+        return scroller
+
+    def _build_overview(self, page: Any) -> None:
         metrics = self._box(False, 14)
         metrics.set_homogeneous(True)
         self.sensor_widgets: dict[str, dict[str, Any]] = {}
@@ -279,6 +350,33 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         page.append(metrics)
         page.append(self._label("温度与占空比来自硬件；RPM 由 tach 换算估计，并非硬件直接读数。", "hasee-subtitle", True))
 
+        notes = self._section("使用提示")
+        notes.append(self._label(
+            "性能模式、风扇与 Pstate 位于“性能与风扇”页，键盘灯光位于“键盘灯光”页。"
+            "调整后点击右上角“应用更改”一次性写入；刷新不会覆盖未应用的修改。",
+            "hasee-subtitle", True))
+        notes.append(self._label(
+            "切换性能模式会把 Intel Pstate 覆写为对应的安全预设。若需要更细的控制，"
+            "请先选择性能模式，再到“性能与风扇”页调整 Pstate 并应用。",
+            "hasee-subtitle", True))
+        page.append(notes)
+
+        restore = self._section("开机恢复")
+        self.restore_switch = Gtk.Switch()
+        self.restore_switch.set_valign(Gtk.Align.CENTER)
+        self.restore_switch.set_halign(Gtk.Align.END)
+        self.restore_switch.set_hexpand(True)
+        self.restore_switch.connect("notify::active", lambda *_: self._mark_dirty("restore"))
+        restore.append(self._field_row("恢复上次设置", self.restore_switch))
+        restore.append(self._label(
+            "启用后，控制服务在启动时恢复上次成功应用的性能、风扇、Pstate 与灯光设置。"
+            "更改此开关也需要点击“应用更改”。", "hasee-subtitle", True))
+        page.append(restore)
+        self.pending_label = self._label(
+            "状态每 2.5 秒刷新；调整选项后，点击右上角“应用更改”。", "hasee-subtitle", True)
+        page.append(self.pending_label)
+
+    def _build_performance(self, page: Any) -> None:
         performance = self._section("性能模式")
         perf_buttons = self._box(False, 7)
         perf_buttons.set_homogeneous(True)
@@ -298,11 +396,73 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         performance.append(perf_buttons)
         self.performance_label = self._label("当前模式：尚未读取", "hasee-subtitle", True)
         performance.append(self.performance_label)
+        performance.append(self._label(
+            "切换性能模式会同时覆写固件热策略和 Intel Pstate（含 Turbo 与 EPP）。"
+            "只想改固件可用 CLI：hasee-control perf <模式> --no-os。", "hasee-subtitle", True))
         page.append(performance)
+        page.append(self._build_pstate())
+        page.append(self._build_fan())
 
-        fan = self._section("风扇控制", "模式与偏置只在应用后写入控制器。")
+    def _build_pstate(self) -> Any:
+        section = self._section(
+            "Intel Pstate（高级）",
+            "可预览并修改 max/min 性能百分比、Turbo 与 EPP。服务端会把数值钳位到安全范围"
+            "（max 10–100%，min 5–max%），写回后读回校验。")
+        self.pstate_available_label = self._label("正在读取 Pstate…", "hasee-subtitle", True)
+        section.append(self.pstate_available_label)
+        self.pstate_current_label = self._label("当前：尚未读取", "hasee-subtitle", True)
+        section.append(self.pstate_current_label)
+
+        controls = self._box(True, 8)
+        self.pstate_controls = controls
+        self.pstate_turbo = Gtk.Switch()
+        self.pstate_turbo.set_valign(Gtk.Align.CENTER)
+        self.pstate_turbo.set_halign(Gtk.Align.END)
+        self.pstate_turbo.set_hexpand(True)
+        self.pstate_turbo.set_tooltip_text("开启表示禁用 Turbo（no_turbo=1）")
+        self.pstate_turbo.connect("notify::active", self._pstate_changed)
+        controls.append(self._field_row("禁用 Turbo", self.pstate_turbo))
+
+        max_box = self._box(False, 10)
+        max_box.set_hexpand(True)
+        self.pstate_max = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 10, 100, 1)
+        self.pstate_max.set_hexpand(True)
+        self.pstate_max.set_digits(0)
+        self.pstate_max.set_tooltip_text("max_perf_pct，安全下限 10%")
+        self.pstate_max.connect("value-changed", self._pstate_changed)
+        max_box.append(self.pstate_max)
+        controls.append(self._field_row("最大性能 %", max_box))
+
+        min_box = self._box(False, 10)
+        min_box.set_hexpand(True)
+        self.pstate_min = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 5, 100, 1)
+        self.pstate_min.set_hexpand(True)
+        self.pstate_min.set_digits(0)
+        self.pstate_min.set_tooltip_text("min_perf_pct，安全下限 5%，且不得高于最大值")
+        self.pstate_min.connect("value-changed", self._pstate_changed)
+        min_box.append(self.pstate_min)
+        controls.append(self._field_row("最小性能 %", min_box))
+
+        self.pstate_epp = Gtk.DropDown.new_from_strings([])
+        self.pstate_epp.set_hexpand(True)
+        self.pstate_epp.connect("notify::selected", lambda *_: self._pstate_changed())
+        controls.append(self._field_row("EPP", self.pstate_epp))
+        section.append(controls)
+
+        self.pstate_preview_label = self._label("将写入：—", "hasee-subtitle", True)
+        section.append(self.pstate_preview_label)
+        self.pstate_presets_label = self._label("", "hasee-subtitle", True)
+        section.append(self.pstate_presets_label)
+        section.append(self._label(
+            "安全说明：max 不能低于 10%，min 不能低于 5% 且不能高于 max；"
+            "这些限制在界面与服务端各执行一次。若其他电源管理程序随后覆盖，"
+            "状态页会反映实际读回值。", "hasee-subtitle", True))
+        return section
+
+    def _build_fan(self) -> Any:
+        section = self._section("风扇控制", "模式与偏置只在应用后写入控制器。")
         self.fan_mode = self._dropdown([item[1] for item in FAN_MODES], "fan_mode")
-        fan.append(self._field_row("风扇模式", self.fan_mode))
+        section.append(self._field_row("风扇模式", self.fan_mode))
         offset_box = self._box(False, 12)
         offset_box.set_hexpand(True)
         self.offset_scale = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 100, 1)
@@ -315,12 +475,15 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         self.offset_value = self._label("0 %", "hasee-mono")
         self.offset_value.set_width_chars(5)
         offset_box.append(self.offset_value)
-        fan.append(self._field_row("额外风量偏置", offset_box))
+        section.append(self._field_row("额外风量偏置", offset_box))
         self.fan_state_label = self._label("当前模式：尚未读取 · 偏置：尚未设置", "hasee-subtitle", True)
-        fan.append(self.fan_state_label)
-        fan.append(self._label("CNH5S 的 custom 自定义曲线模式已知会发散，因此此处不提供入口。请使用自动或固件预设模式。", "hasee-subtitle", True))
-        page.append(fan)
+        section.append(self.fan_state_label)
+        section.append(self._label(
+            "CNH5S 的 custom 自定义曲线模式已知会发散，因此此处不提供入口。"
+            "请使用自动或固件预设模式。", "hasee-subtitle", True))
+        return section
 
+    def _build_led(self, page: Any) -> None:
         led = self._section("键盘灯光", "硬件无法读回真实颜色或亮度；下面显示上次应用的设置。")
         self.led_state_label = self._label("尚未设置", "hasee-subtitle", True)
         led.append(self.led_state_label)
@@ -336,6 +499,7 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         led.append(self._field_row("亮度", self.brightness))
         self.led_mode = self._dropdown([item[1] for item in LED_MODES], "led")
         led.append(self._field_row("灯光效果", self.led_mode))
+
         color_box = self._box(False, 8)
         color_box.set_hexpand(True)
         self.color_entry = Gtk.Entry(text="#79B8E8")
@@ -347,12 +511,22 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         self.color_entry.set_tooltip_text("静态颜色（HEX）；选择静态效果后应用")
         self.color_entry.connect("changed", self._color_changed)
         color_box.append(self.color_entry)
+        self.color_button: Any = None
+        if hasattr(Gtk, "ColorDialogButton") and hasattr(Gtk, "ColorDialog"):
+            dialog = Gtk.ColorDialog(title="选择键盘灯光颜色", with_alpha=False)
+            self.color_button = Gtk.ColorDialogButton(dialog=dialog)
+            self.color_button.add_css_class("hasee-color-picker")
+            self.color_button.set_tooltip_text("打开颜色选择器")
+            self.color_button.set_rgba(_rgba_from_hex("#79B8E8"))
+            self.color_button.connect("notify::rgba", self._color_button_changed)
+            color_box.append(self.color_button)
         self.color_preview = Gtk.DrawingArea()
         self.color_preview.set_content_width(30)
         self.color_preview.set_content_height(30)
         self.color_preview.set_draw_func(self._draw_preview)
         color_box.append(self.color_preview)
-        led.append(self._field_row("颜色 HEX", color_box))
+        led.append(self._field_row("颜色", color_box))
+
         presets = self._box(False, 8)
         presets.set_halign(Gtk.Align.START)
         for name, color in COLOR_PRESETS:
@@ -368,11 +542,16 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
             button.connect("clicked", lambda _button, value=color: self.color_entry.set_text(value))
             presets.append(button)
         led.append(self._field_row("预设颜色", presets))
-        led.append(self._label("HEX 与预设颜色用于静态模式。动态效果的支持取决于键盘硬件与固件，颜色由固件生成。", "hasee-subtitle", True))
+        led.append(self._label(
+            "HEX、颜色选择器与预设颜色用于静态模式。动态效果的支持取决于键盘硬件与固件，"
+            "颜色由固件生成。", "hasee-subtitle", True))
+
         zones_expander = Gtk.Expander(label="分区颜色")
         zone_box = self._box(True, 8)
         zone_box.set_margin_top(10)
-        zone_box.append(self._label("仅用于支持三分区的 RGB 键盘。选择静态效果后，单独设置需要更改的区域。", "hasee-subtitle", True))
+        zone_box.append(self._label(
+            "仅用于支持三分区的 RGB 键盘。选择静态效果后，单独设置需要更改的区域。",
+            "hasee-subtitle", True))
         self.zone_entries: dict[str, Any] = {}
         for key, label in ZONES:
             entry = Gtk.Entry()
@@ -387,18 +566,9 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         led.append(zones_expander)
         page.append(led)
 
-        restore = self._section("开机恢复")
-        self.restore_switch = Gtk.Switch()
-        self.restore_switch.set_valign(Gtk.Align.CENTER)
-        self.restore_switch.set_halign(Gtk.Align.END)
-        self.restore_switch.set_hexpand(True)
-        self.restore_switch.connect("notify::active", lambda *_: self._mark_dirty("restore"))
-        restore.append(self._field_row("恢复上次设置", self.restore_switch))
-        restore.append(self._label("启用后，控制服务在启动时恢复上次成功应用的性能、风扇和灯光设置。更改此开关也需要点击“应用更改”。", "hasee-subtitle", True))
-        page.append(restore)
-        self.pending_label = self._label("状态每 2.5 秒刷新；调整选项后，点击右上角“应用更改”。", "hasee-subtitle", True)
-        page.append(self.pending_label)
-
+    # ------------------------------------------------------------------
+    # Drawing and edit tracking
+    # ------------------------------------------------------------------
     def _draw_swatch(self, area: Any, context: Any, width: int, height: int, color: str) -> None:
         rgb = _parse_color(color)
         context.set_source_rgb(*(value / 255 for value in rgb))
@@ -424,9 +594,46 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         self.offset_value.set_text(f"{round(scale.get_value())} %")
         self._mark_dirty("fan_offset")
 
+    def _pstate_changed(self, *_args: Any) -> None:
+        if self._syncing_pstate or self._syncing:
+            return
+        maximum = round(self.pstate_max.get_value())
+        if round(self.pstate_min.get_value()) > maximum:
+            self._syncing_pstate = True
+            try:
+                self.pstate_min.set_value(maximum)
+            finally:
+                self._syncing_pstate = False
+        self.pstate_min.get_adjustment().set_upper(maximum)
+        self._update_pstate_preview()
+        self._mark_dirty("pstate")
+
     def _color_changed(self, entry: Any) -> None:
         self.color_preview.queue_draw()
         entry.remove_css_class("error")
+        if self.color_button is not None and not self._syncing_color:
+            try:
+                rgba = _rgba_from_hex(entry.get_text())
+            except ValueError:
+                pass
+            else:
+                self._syncing_color = True
+                try:
+                    self.color_button.set_rgba(rgba)
+                finally:
+                    self._syncing_color = False
+        self._mark_dirty("led")
+
+    def _color_button_changed(self, button: Any, _pspec: Any) -> None:
+        if self._syncing_color or self._syncing:
+            return
+        text = _hex_from_rgba(button.get_rgba())
+        self._syncing_color = True
+        try:
+            self.color_entry.set_text(text)
+        finally:
+            self._syncing_color = False
+        self.color_preview.queue_draw()
         self._mark_dirty("led")
 
     def _mark_dirty(self, key: str) -> None:
@@ -435,11 +642,29 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         self._dirty.add(key)
         self._update_actions()
 
+    def _selected_epp(self) -> str | None:
+        selected = self.pstate_epp.get_selected()
+        if 0 <= selected < len(self._pstate_names):
+            return self._pstate_names[selected]
+        return None
+
+    def _update_pstate_preview(self) -> None:
+        if not self._pstate_available:
+            return
+        epp = self._selected_epp()
+        turbo = "禁用" if self.pstate_turbo.get_active() else "允许"
+        self.pstate_preview_label.set_text(
+            f"将写入（服务端会再次钳位）：max {round(self.pstate_max.get_value())}% · "
+            f"min {round(self.pstate_min.get_value())}% · Turbo {turbo}"
+            + (f" · EPP {epp}" if epp else ""))
+
     def _update_actions(self) -> None:
         self.refresh_button.set_sensitive(not self._busy)
         self.apply_button.set_sensitive(bool(self._dirty) and self._available and not self._busy)
         for editor in self.editors:
             editor.set_sensitive(self._available and not self._applying)
+        self.pstate_controls.set_sensitive(self._available and self._pstate_available and not self._applying)
+        self.spinner.set_visible(self._busy)
         if self._busy:
             self.spinner.start()
         else:
@@ -451,15 +676,56 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         else:
             self.pending_label.set_text("状态每 2.5 秒刷新；调整选项后，点击右上角“应用更改”。")
 
+    # ------------------------------------------------------------------
+    # Async plumbing: polling is independent from user actions
+    # ------------------------------------------------------------------
     def _poll(self) -> bool:
         if self._closed:
             return GLib.SOURCE_REMOVE
-        self._refresh()
+        self._poll_status()
         return GLib.SOURCE_CONTINUE
 
     def _refresh(self) -> bool:
-        if not self._closed and not self._busy:
-            self._submit([_Operation("status", "status", {})], applying=False)
+        self._poll_status()
+        return GLib.SOURCE_REMOVE
+
+    def _poll_status(self) -> None:
+        if self._closed or self._poll_inflight or self._busy or self._applying:
+            return
+        self._poll_inflight = True
+
+        def work() -> tuple[dict | None, str | None]:
+            try:
+                result = self.client.request("status")
+                if not isinstance(result, dict):
+                    raise ValueError("控制服务返回了无法识别的数据。")
+                return result, None
+            except Exception as exc:
+                return None, str(exc) or type(exc).__name__
+
+        def done(future: Any) -> None:
+            if self._closed:
+                return
+            try:
+                result, error = future.result()
+            except Exception as exc:
+                result, error = None, str(exc) or type(exc).__name__
+            GLib.idle_add(self._poll_complete, result, error)
+
+        self._poll_executor.submit(work).add_done_callback(done)
+
+    def _poll_complete(self, result: dict | None, error: str | None) -> bool:
+        if self._closed:
+            return GLib.SOURCE_REMOVE
+        self._poll_inflight = False
+        self._initial_request_finished = True
+        if error is not None:
+            self._connection_error(error)
+        elif result is not None:
+            self._render_status(result)
+        self._update_actions()
+        if self.options.screenshot and not self.get_mapped():
+            self.present()
         return GLib.SOURCE_REMOVE
 
     def _submit(self, operations: list[_Operation], applying: bool) -> None:
@@ -509,11 +775,12 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
             self._feedback(f"已应用 {len(results)} 项更改。")
         self._update_actions()
         if self.options.screenshot and not self.get_mapped():
-            # Hydrate before the first visible frame for reproducible previews,
-            # including on compositors that suspend occluded windows' frames.
             self.present()
         return GLib.SOURCE_REMOVE
 
+    # ------------------------------------------------------------------
+    # Rendering
+    # ------------------------------------------------------------------
     def _feedback(self, message: str, error: bool = False) -> None:
         self.feedback_label.set_text(message)
         if error:
@@ -534,6 +801,8 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         self._render_sensors([])
         self.performance_label.set_text("当前模式：无法读取（未应用的选择会保留）")
         self.fan_state_label.set_text("当前风扇状态：无法读取")
+        self.pstate_available_label.set_text("Pstate：控制服务未连接，无法读取。")
+        self.pstate_controls.set_sensitive(False)
         if self._last_status:
             self.led_state_label.set_text("服务未连接；以下为上次应用设置的缓存，不代表当前灯光状态。")
         else:
@@ -582,6 +851,7 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         offset = _numeric(fan.get("offset_percent"))
         offset_text = f"上次应用偏置：{offset:g} %" if fan.get("offset_source") == "last_applied" and offset is not None else "偏置尚未设置（无法读回）"
         self.fan_state_label.set_text(f"当前模式：{fan_text} · {offset_text}")
+        self._render_pstate(_mapping(status.get("pstate")))
         self._render_led_summary(led)
         self._syncing = True
         try:
@@ -611,6 +881,56 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
                 self.restore_switch.set_active(status.get("restore_enabled") is True)
         finally:
             self._syncing = False
+        self._update_actions()
+
+    def _render_pstate(self, pstate: dict) -> None:
+        available = pstate.get("available") is True
+        self._pstate_available = available
+        if not available:
+            reason = pstate.get("reason") or "系统未启用 intel_pstate"
+            self.pstate_available_label.set_text(f"不可用：{reason}")
+            self.pstate_current_label.set_text("当前：无法读取")
+            self.pstate_preview_label.set_text("将写入：—")
+            self.pstate_controls.set_sensitive(False)
+            return
+        self.pstate_available_label.set_text(
+            f"驱动 {pstate.get('driver')} · 状态 {pstate.get('status')} · "
+            f"turbo_pct {pstate.get('turbo_pct') if pstate.get('turbo_pct') is not None else '—'}")
+        epp_values = pstate.get("epp")
+        epp_text = " / ".join(str(item) for item in epp_values) if isinstance(epp_values, list) and epp_values else "不支持"
+        self.pstate_current_label.set_text(
+            f"当前：max {pstate.get('max_perf_pct')}% · min {pstate.get('min_perf_pct')}% · "
+            f"Turbo {'禁用' if pstate.get('no_turbo') else '允许'} · EPP {epp_text}")
+
+        names = [name for name in pstate.get("epp_available", []) if isinstance(name, str)]
+        self._syncing_pstate = True
+        try:
+            if names != self._pstate_names:
+                self._pstate_names = names
+                self.pstate_epp.set_model(Gtk.StringList.new([EPP_LABELS.get(name, name) for name in names]))
+            if "pstate" not in self._dirty:
+                self.pstate_turbo.set_active(bool(pstate.get("no_turbo")))
+                self.pstate_max.set_value(max(10, min(100, int(pstate.get("max_perf_pct") or 100))))
+                maximum = round(self.pstate_max.get_value())
+                self.pstate_min.get_adjustment().set_upper(maximum)
+                self.pstate_min.set_value(max(5, min(maximum, int(pstate.get("min_perf_pct") or 5))))
+                current_epp = epp_values[0] if isinstance(epp_values, list) and len(epp_values) == 1 else None
+                if current_epp in self._pstate_names:
+                    self.pstate_epp.set_selected(self._pstate_names.index(current_epp))
+        finally:
+            self._syncing_pstate = False
+        presets = _mapping(pstate.get("presets"))
+        labels = []
+        for mode, label in (("quiet", "静音"), ("powersave", "节能"),
+                            ("entertainment", "娱乐"), ("performance", "性能")):
+            preset = _mapping(presets.get(mode))
+            if preset:
+                labels.append(
+                    f"{label} {preset.get('max_perf_pct')}/{preset.get('min_perf_pct')}"
+                    f"/{'禁 Turbo' if preset.get('no_turbo') else 'Turbo'}/{preset.get('epp')}")
+        self.pstate_presets_label.set_text("性能模式预设（max/min/Turbo/EPP）：" + "；".join(labels))
+        self._update_pstate_preview()
+        self.pstate_controls.set_sensitive(self._available and available and not self._applying)
 
     def _render_led_summary(self, led: dict) -> None:
         if led.get("state_source") != "last_applied":
@@ -629,20 +949,35 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
             parts.append("包含分区颜色")
         self.led_state_label.set_text("上次应用设置：" + (" · ".join(parts) or "部分设置已保存") + "（无硬件读回）")
 
+    # ------------------------------------------------------------------
+    # Apply
+    # ------------------------------------------------------------------
     def _collect_operations(self) -> list[_Operation]:
         operations: list[_Operation] = []
         if "performance" in self._dirty:
-            operations.append(_Operation("performance", "perf.set", dict(mode=self._selected_performance, no_os=False)))
+            operations.append(_Operation("performance", "perf.set",
+                                         dict(mode=self._selected_performance, no_os=False)))
         if "fan_mode" in self._dirty:
-            operations.append(_Operation("fan_mode", "fan.mode", dict(mode=FAN_MODES[self.fan_mode.get_selected()][0])))
+            operations.append(_Operation("fan_mode", "fan.mode",
+                                         dict(mode=FAN_MODES[self.fan_mode.get_selected()][0])))
+        if "pstate" in self._dirty and self._pstate_available:
+            epp = self._selected_epp()
+            args = {"no_turbo": self.pstate_turbo.get_active(),
+                    "max_perf_pct": round(self.pstate_max.get_value()),
+                    "min_perf_pct": round(self.pstate_min.get_value())}
+            if epp:
+                args["epp"] = epp
+            operations.append(_Operation("pstate", "pstate.set", args))
         if "fan_offset" in self._dirty:
-            operations.append(_Operation("fan_offset", "fan.offset", dict(percent=round(self.offset_scale.get_value()))))
+            operations.append(_Operation("fan_offset", "fan.offset",
+                                         dict(percent=round(self.offset_scale.get_value()))))
         led_mode = LED_MODES[self.led_mode.get_selected()][0]
         dirty_zones = [zone for zone, _ in ZONES if f"zone_{zone}" in self._dirty]
         if dirty_zones and led_mode != "custom":
-            raise ValueError("分区颜色需要静态效果。请先将“灯光效果”设为“静态 · 自定颜色”。")
+            raise ValueError("分区颜色需要静态效果。请先将“灯光效果”设为“静态 · 自定义颜色”。")
         if "led" in self._dirty:
-            led_args = dict(enabled=self.led_switch.get_active(), brightness=self.brightness.get_selected() + 1, mode=led_mode)
+            led_args = dict(enabled=self.led_switch.get_active(),
+                            brightness=self.brightness.get_selected() + 1, mode=led_mode)
             if led_mode == "custom":
                 try:
                     led_args["color"] = _parse_color(self.color_entry.get_text())
@@ -663,7 +998,8 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
             entry.remove_css_class("error")
             operations.append(_Operation(f"zone_{zone}", "led.zone", dict(zone=zone, color=color)))
         if "restore" in self._dirty:
-            operations.append(_Operation("restore", "settings.restore", dict(enabled=self.restore_switch.get_active())))
+            operations.append(_Operation("restore", "settings.restore",
+                                         dict(enabled=self.restore_switch.get_active())))
         return operations
 
     def _apply(self, _button: Any = None) -> None:
@@ -674,9 +1010,16 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
         except (ValueError, IndexError) as exc:
             self._feedback(str(exc), error=True)
             return
+        if not operations:
+            self._dirty.clear()
+            self._update_actions()
+            return
         self.feedback_revealer.set_reveal_child(False)
         self._submit(operations, applying=True)
 
+    # ------------------------------------------------------------------
+    # Screenshot / smoke-test support
+    # ------------------------------------------------------------------
     def _capture_screenshot(self) -> bool:
         if self._closed:
             return GLib.SOURCE_REMOVE
@@ -731,6 +1074,7 @@ class ControlWindow(Gtk.ApplicationWindow if Gtk is not None else object):
                 GLib.source_remove(source)
         self._poll_source = self._screenshot_source = self._smoke_source = 0
         self._executor.shutdown(wait=False, cancel_futures=True)
+        self._poll_executor.shutdown(wait=False, cancel_futures=True)
         return False
 
 
